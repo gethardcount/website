@@ -16,24 +16,20 @@ export type Video = { name: string; w: number; h: number; label: string };
 
 export const shots = {
   invoice: {
-    name: 'invoice', w: 2128, h: 1094, live: true,
-    alt: 'The lines of the demo invoice in the Hardcount dashboard, issued Dec 1, 2026 for the period Nov 1 to Nov 30, 2026: input, output and cache_read tokens for claude-sonnet-4.5, input and output tokens for claude-haiku-4.5, each priced per 1M tokens, with $5.73 due.',
+    name: 'invoice', w: 1952, h: 970, live: true,
+    alt: 'The lines of the demo invoice in the Hardcount dashboard: input, output and cache_read tokens for claude-sonnet-4.5, and input and output tokens for claude-haiku-4.5, each priced per 1M tokens. The subtotal is $5.73, $5.73 of credit is applied, and the amount due is $0.00.',
   },
   margin: {
-    name: 'margin', w: 1510, h: 812, live: true,
-    alt: 'The Margin card for the demo customer’s last invoiced period, Nov 1 to Nov 30, 2026: $5.73 usage billed, $2.76 provider cost and 51.9% margin, with claude-sonnet-4.5 at 67.1% and claude-haiku-4.5 at 20.0%.',
+    name: 'margin', w: 1286, h: 747, live: true,
+    alt: 'The Margin card for the demo customer’s current period: $5.73 usage billed, $2.76 provider cost and 51.9% margin, with claude-sonnet-4.5 at 67.1% and claude-haiku-4.5 at 20.0%.',
   },
   pricing: {
-    name: 'pricing', w: 2256, h: 920, live: false,
+    name: 'pricing', w: 1952, h: 962, live: true,
     alt: 'The usage prices of the AI API plan in the Hardcount dashboard: one row per Claude model and one column per token type (input, output, cache_read, cache_write_5m, cache_write_1h), each a price per 1M tokens, such as $3.00 input and $15.00 output for claude-sonnet-4.5.',
   },
   credit: {
-    name: 'credit', w: 2256, h: 842, live: false,
-    alt: 'A demo customer’s credit in the Hardcount dashboard: a $54.27 balance from a $50.00 prepaid top-up and a $10.00 promotional welcome credit, less $5.73 applied to invoice HC-000001.',
-  },
-  payments: {
-    name: 'payments', w: 2256, h: 1312, live: false,
-    alt: 'An invoice in the Hardcount dashboard whose card Stripe declined: the $5.73 payment and its first retry both failed with “Card declined by the bank”, payment recovery is running, and the next retry is on Dec 8, 2026.',
+    name: 'credit', w: 2080, h: 697, live: true,
+    alt: 'A demo customer’s credit in the Hardcount dashboard: a $44.27 balance, from a $50.00 top-up on invoice HC-000001, less $5.73 applied to invoice HC-000002, with buttons to sell, grant and deduct credit.',
   },
 } satisfies Record<string, Shot>;
 
