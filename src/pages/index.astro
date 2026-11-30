@@ -22,7 +22,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Hardcount',
-  description: 'Open-source usage billing for AI products, on your own servers.',
+  description: 'Open-source prepaid usage billing for AI products, on your own servers.',
   url: 'https://gethardcount.com/',
   applicationCategory: 'BusinessApplication',
   softwareVersion: RELEASE.slice(1),
@@ -34,24 +34,24 @@ const jsonLd = {
 
 const demoEnd = `━━━ Done: every step above ran and was checked ━━━
 
-  <span class="ok">✓</span> One call loaded a price for each model and token type
-  <span class="ok">✓</span> LiteLLM-shaped calls to two models became usage events, with no SDK
-  <span class="ok">✓</span> Hardcount recorded what each usage event cost you
-  <span class="ok">✓</span> A test clock moved one month, and Hardcount made the invoice and its PDF
+  <span class="ok">✓</span> You sold ACME Corp $50.00 of prepaid credit, with no card
+  <span class="ok">✓</span> LiteLLM-shaped calls became usage, priced for each model and token type
+  <span class="ok">✓</span> What ACME Corp has left, as your gateway reads it with a usage-only key
+  <span class="ok">✓</span> The invoice issued and paid from credit, and its PDF
   <span class="ok">✓</span> Your margin on this customer, by model
 
     Invoice:  http://localhost:8080/invoices/hc_inv_…
     Customer: http://localhost:8080/customers/hc_cus_…`;
 ---
 <Base
-  title="Hardcount: open-source usage billing for AI"
-  description="Open-source usage billing for AI products, on your own servers. Price tokens per model, sell prepaid credit, and see what each customer costs you."
+  title="Hardcount: open-source prepaid usage billing for AI"
+  description="Open-source prepaid usage billing for AI products, on your own servers. Sell credit, price tokens per model, and let your gateway read what each customer has left."
   jsonLd={jsonLd}
 >
   <section class="hero">
     <div class="wrap">
-      <h1>Usage billing for AI products, <span class="accent">on your own servers.</span></h1>
-      <p class="lede prose">Price tokens per model, sell prepaid credit, and see what each customer costs you. Hardcount makes the invoices, and Stripe charges the card.</p>
+      <h1>Prepaid usage billing for AI products, <span class="accent">on your own servers.</span></h1>
+      <p class="lede prose">Sell a customer credit, which they pay for by card on a hosted page. Your LLM gateway sends each call’s tokens, Hardcount prices them per model, and your gateway reads what the customer has left. Stripe charges the card.</p>
       <p class="fit prose">For teams that resell model access to their own customers through an LLM gateway such as LiteLLM, and can run Postgres. Not for per-seat pricing or a payment processor other than Stripe.</p>
       <div class="actions">
         <a class="btn btn-primary" href={QUICK_START}>Run it locally</a>
@@ -68,9 +68,10 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
     <div class="wrap">
       <h2>How it works</h2>
       <ol class="steps">
-        <li><strong>Your app sends usage.</strong> One event for each thing you count, such as the tokens of one AI call. A <a href={doc('integrations/litellm.md')}>LiteLLM proxy</a> can send them for you.</li>
-        <li><strong>Hardcount prices it.</strong> It uses your plan’s prices, and at the end of each billing period it makes the invoice and its PDF.</li>
-        <li><strong>Stripe charges the card.</strong> If a charge fails, Hardcount retries on a schedule and, once email is set up, emails your customer. While it retries, the subscription stays active (Hardcount has no “past due” status), so your app decides when to limit access.</li>
+        <li><strong>You sell credit.</strong> A top-up is an invoice for credit. The customer pays it by card on a hosted page, or you charge their saved card or record a payment you received. The credit is added when the payment arrives. <a href={doc('guides/sell-prepaid-credit.md')}>Sell prepaid credit →</a></li>
+        <li><strong>Your gateway sends usage.</strong> One event for each AI call, with its model and tokens. A <a href={doc('integrations/litellm.md')}>LiteLLM proxy</a> sends them for you.</li>
+        <li><strong>Hardcount prices it, and your gateway reads what is left.</strong> Each model and token type has its own price. One request returns a customer’s credit after the usage so far, so your gateway can stop serving a customer who has run out. Hardcount itself never refuses usage. <a href={doc('stop-usage-when-credit-runs-out.md')}>Stop usage when credit runs out →</a></li>
+        <li><strong>The invoice is paid from the credit.</strong> At the end of each billing period Hardcount makes the invoice and its PDF. Credit pays it first, and Stripe charges the saved card for what credit does not cover.</li>
       </ol>
       <UsageCurl />
       <p class="prose">There are no SDKs yet. <a href={doc('first-invoice.md')}>Send usage, get an invoice →</a> does every request with curl, step by step.</p>
@@ -80,7 +81,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
   <section id="looks">
     <div class="wrap">
       <h2>What it looks like</h2>
-      <p class="prose muted">One month of AI usage for one customer, from the demo in test mode. The dates are a month ahead because the demo moves a test clock (a pretend clock for test customers) forward a month. The commands to run the demo yourself are below, in <a href="#try">Run it locally</a>.</p>
+      <p class="prose muted">From the demo, in test mode: a customer who bought $50.00 of credit and used $5.73 of it. The commands to run the demo yourself are below, in <a href="#try">Run it locally</a>.</p>
       {showVideos && <Video video={videos.walkthrough} />}
       {/* Two screenshots under one switch, so the section stays short. Without
           JavaScript the switch stays hidden and both show, one under the other. */}
@@ -90,7 +91,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
           <button type="button" role="tab" id="tab-margin" aria-controls="shot-margin" aria-selected="false" tabindex="-1">Your margin</button>
         </div>
         <figure id="shot-invoice" role="tabpanel" aria-labelledby="tab-invoice">
-          <figcaption><strong>The demo invoice.</strong> One line per model and token type, priced per million tokens.</figcaption>
+          <figcaption><strong>The demo invoice.</strong> One line per model and token type, priced per million tokens, and paid from the customer’s credit.</figcaption>
           <Shot shot={shots.invoice} />
         </figure>
         <figure id="shot-margin" role="tabpanel" aria-labelledby="tab-margin">
@@ -108,7 +109,8 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
         <div>
           <h3>A good fit if</h3>
           <ul>
-            <li>You charge by usage, especially for an AI product priced per token.</li>
+            <li>You resell AI model access to your own customers through an LLM gateway such as LiteLLM, and want them to pay before they use it.</li>
+            <li>You charge by usage, priced per model and token type.</li>
             <li>You want billing on your own servers, with usage and invoices in your own Postgres. Stripe still sees each charge, and the invoice lines too if you use Stripe Tax.</li>
             <li>You are comfortable running a server, Postgres and Redis yourself.</li>
           </ul>
@@ -132,7 +134,6 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
   <section id="gets">
     <div class="wrap">
       <h2>What you get</h2>
-      <p class="prose muted">Hardcount is an open-source alternative to Stripe Billing and Lago.</p>
       <ul class="gets">
         {gets.map((g) => <li><strong>{g.lead}</strong> {g.rest} <a href={g.link[1]}>{g.link[0]} →</a></li>)}
       </ul>
@@ -167,7 +168,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
 cd hardcount/deploy/compose
 ./quickstart.sh
 ./quickstart.sh demo`} />
-      <p class="prose"><code>./quickstart.sh</code> prints your dashboard address and sign-in, and saves them in <code>quickstart-credentials.json</code>. The demo then sets prices for AI tokens, sends a customer’s token usage the way LiteLLM does, moves a test clock to the end of the month, and makes the invoice, its PDF and your margin report.</p>
+      <p class="prose"><code>./quickstart.sh</code> prints your dashboard address and sign-in, and saves them in <code>quickstart-credentials.json</code>. The demo then sets prices for AI tokens, sells a test customer $50.00 of prepaid credit, sends their token usage the way LiteLLM does, shows the credit left as your gateway reads it, and issues the invoice, which the credit pays.</p>
       <p class="prose">The demo ends like this, with links to open in the dashboard:</p>
       <Code class="out" copy={false} label="The end of the demo's output" html={demoEnd} />
       <p class="prose">Done? <code>./quickstart.sh stop</code> stops Hardcount and keeps your data. <code>./quickstart.sh destroy</code> stops it and deletes the data.</p>
@@ -182,7 +183,7 @@ cd hardcount/deploy/compose
       <h2>Before you decide</h2>
       <ul class="more-list">
         <li><strong>Running it for real:</strong> one VM with Docker Compose, or two or more copies behind a load balancer. <a href={doc('self-host.md')}>Self-host →</a></li>
-        <li><strong>What’s next:</strong> spend alerts and SDKs for Go and TypeScript in v0.10. <a href={doc('roadmap.md')}>Roadmap →</a></li>
+        <li><strong>What is not built yet,</strong> and what comes next. <a href={doc('roadmap.md')}>Roadmap →</a></li>
         <li><strong>Questions?</strong> Lock-in, safety for real money, who maintains it. <a href="/faq/">FAQ →</a></li>
       </ul>
     </div>

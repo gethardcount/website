@@ -30,7 +30,6 @@ const allSections = [
       { src: 'docs/concepts/invoices.md', slug: 'concepts/invoices', label: 'Invoices' },
       { src: 'docs/concepts/credits.md', slug: 'concepts/credits', label: 'Credits' },
       { src: 'docs/concepts/payments.md', slug: 'concepts/payments', label: 'Payments', keywords: ['dunning', 'payment retries', 'failed payments'] },
-      { src: 'docs/concepts/test-clocks.md', slug: 'concepts/test-clocks', label: 'Test clocks' },
       { src: 'docs/concepts/margin.md', slug: 'concepts/margin', label: 'Margin' },
       { src: 'docs/glossary.md', slug: 'concepts/glossary', label: 'Glossary' },
     ],
@@ -38,6 +37,7 @@ const allSections = [
   {
     label: 'Guides',
     items: [
+      { src: 'docs/guides/sell-prepaid-credit.md', slug: 'guides/sell-prepaid-credit', label: 'Sell prepaid credit', keywords: ['top-up', 'prepaid', 'credit'] },
       { src: 'docs/guides/bill-for-ai-tokens.md', slug: 'guides/bill-for-ai-tokens', label: 'Bill for AI tokens by model' },
       { src: 'docs/stop-usage-when-credit-runs-out.md', slug: 'guides/stop-usage-when-credit-runs-out', label: 'Stop usage when credit runs out' },
       {
@@ -46,7 +46,6 @@ const allSections = [
       },
       { src: 'docs/guides/receive-webhooks.md', slug: 'guides/receive-webhooks', label: 'Receive webhooks', keywords: ['verify webhook', 'verify signature', 'Hardcount-Signature'] },
       { src: 'docs/guides/connect-stripe.md', slug: 'guides/connect-stripe', label: 'Connect Stripe' },
-      { src: 'docs/guides/test-a-billing-change.md', slug: 'guides/test-a-billing-change', label: 'Simulate months with a test clock' },
       { src: 'docs/api-keys.md', slug: 'guides/api-keys', label: 'Manage API keys', keywords: ['test mode', 'live mode', 'Bearer'] },
       { src: 'docs/ops/tax-calculation.md', slug: 'guides/tax', label: 'Set up tax', title: 'Set up tax', keywords: ['tax calculation', 'Stripe Tax', 'VAT'] },
       // The reference for every AI pricing option, after the task guides.
@@ -104,7 +103,6 @@ const allSections = [
           'replica-will-not-start.md': 'Replica will not start',
           'rls-leak-suspected.md': 'Tenant data leak suspected',
           'sign-in-throttled.md': 'Sign-in throttled',
-          'test-clock-advance-hung.md': 'Test clock advance hung',
           'unclear-charge.md': 'Unclear charge result',
           'webhook-endpoint-failing.md': 'Webhook endpoint failing',
           'write-io-after-backfill.md': 'Write I/O after a backfill',
@@ -213,12 +211,10 @@ export const nearestUntilBuilt = {
   'concepts/subscriptions': '/docs/api/overview/#customers-and-subscriptions',
   'concepts/invoices': '/docs/get-started/how-hardcount-works/',
   'concepts/credits': '/docs/guides/ai-pricing/#sell-prepaid-credit-a-prepaid-commit',
-  'concepts/test-clocks': '/docs/api/overview/#test-clocks',
   'concepts/margin': '/docs/guides/ai-pricing/#see-your-margin',
   'guides/bill-for-ai-tokens': '/docs/guides/ai-pricing/',
   'guides/receive-webhooks': '/docs/api/webhooks/',
   'guides/connect-stripe': '/docs/self-host/production-one-vm/',
-  'guides/test-a-billing-change': '/docs/get-started/first-invoice/',
   'api/errors': '/docs/api/overview/#errors',
   'api/idempotency': '/docs/api/overview/#sending-usage-safely',
   'api/pagination': '/docs/api/overview/#lists',
@@ -259,7 +255,6 @@ export const objects = [
   ['PaymentMethod', 'payment-method'],
   ['DunningPolicy', 'dunning-policy'],
   ['DunningRun', 'dunning-run'],
-  ['TestClock', 'test-clock'],
   ['WebhookEndpoint', 'webhook-endpoint'],
   ['WebhookEvent', 'webhook-event'],
 ];
