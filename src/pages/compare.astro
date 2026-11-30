@@ -16,7 +16,6 @@ const rows: [string, string[]][] = [
   ['Payment providers', ['Stripe, cards only', 'Stripe, with the payment methods your account allows', 'Stripe, GoCardless, Cashfree, Adyen, Moneyhash', 'Stripe, through Stripe Invoicing', 'Stripe, Razorpay, Nomod, Moyasar, Paddle, Whop, Chargebee', 'Plugins for Adyen, Braintree, Qualpay, Stripe, Hyperswitch']],
   ['A price per model and token type on one meter', ['Yes', 'Not in basic usage billing; Stripe points you to Metronome', 'Yes, with charge filters', 'A separate feature (a filtered meter) for each combination¹', 'A separate feature (a filtered meter) for each combination', 'No labels on usage; one unit type per combination¹']],
   ['Failed-payment retries', ['Included', 'Included (Smart Retries)', 'A premium add-on, on request', 'None of its own; Stripe Invoicing collects', 'No schedule found; a manual retry per invoice', 'Included, with overdue states']],
-  ['Test clock', ['One for each test customer', 'Yes, in sandboxes, up to three customers a clock', 'None found', 'None; an endpoint simulates an invoice', 'None found', 'One for the whole server, in test mode']],
   ['Services to run', ['5 in the Compose file', 'None: hosted', '8, one of them a one-off migration', '11, “not a production topology”', '9 by default', '3']],
 ];
 
@@ -34,7 +33,6 @@ const peers: { name: string; ahead: string; lines: string[]; sources: Source[] }
       ['Stripe Billing pricing (0.7%, Smart Retries)', 'https://stripe.com/billing/pricing'],
       ['Basic usage-based billing compared with Metronome', 'https://docs.stripe.com/billing/subscriptions/usage-based/compare-metronome'],
       ['Stripe completes the Metronome acquisition', 'https://stripe.com/newsroom/news/stripe-completes-metronome-acquisition'],
-      ['Test clocks: limits', 'https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage'],
     ],
   },
   {
@@ -109,7 +107,6 @@ const peers: { name: string; ahead: string; lines: string[]; sources: Source[] }
       ['Usage: one summary per subscription per day', 'https://apidocs.killbill.io/usage'],
       ['Compose file (3 services)', 'https://github.com/killbill/killbill-cloud/blob/3372bb144de60eea3e225f8557a25dbb470fe1e7/docker/compose/docker-compose.kb.yml#L5-L39'],
       ['Retry schedule (PaymentConfig.java)', 'https://github.com/killbill/killbill/blob/52e2f55f103baf0703ddee71e10a7036595fc851/util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java#L31-L34'],
-      ['Test clock (KillbillPlatformModule.java)', 'https://github.com/killbill/killbill-platform/blob/b93e34b901b97b0c28ec8f5ecb72228d5c17bd2d/server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java#L112-L121'],
       ['Payment plugins', 'https://github.com/killbill/killbill-docs/blob/f3ea39f87593266e6101d6cdac3bd1654d00aa10/userguide/tutorials/plugin_introduction.adoc#L152'],
       ['Clients (checked 2026-10-12)', 'https://github.com/killbill/slate/blob/4ad3bbf6c2fd4a02bc8f052bd26ae5b1c2174843/source/includes/_index.md#L10-L12'],
       ['Dry run (checked 2026-10-12)', 'https://github.com/killbill/killbill-docs/blob/d8dade1b7c8eaba715a94a909fd1232361fbb738/userguide/subscription/includes/invoicing-dry-run.adoc#L3-L9'],
@@ -130,7 +127,7 @@ const hosted: Source[] = [
   <section class="top">
     <div class="wrap"><div class="prose">
       <h1>How Hardcount compares</h1>
-      <p class="lede">An open-source alternative to Stripe Billing and Lago for usage-based and AI billing. It runs on your own servers and uses Stripe to charge the card.</p>
+      <p class="lede">How Hardcount differs from Stripe Billing and four open-source billing projects. It runs on your own servers and uses Stripe to charge the card.</p>
       <p>Hardcount is pre-1.0 and has no production users yet. Stripe Billing and the four projects below are in production use at other companies. Weigh everything here with that in mind.</p>
       <p class="small muted">Checked on {CHECKED}, except where a source gives an earlier date. Projects change: re-check any point you plan to rely on. Each project’s sources are under its card.</p>
     </div></div>
@@ -179,7 +176,6 @@ const hosted: Source[] = [
         <h2>Where Hardcount differs</h2>
         <ul>
           <li>One MIT licence, and every feature is in it.</li>
-          <li>A test clock for each test customer, on your normal install.</li>
           <li>On most API requests, the database itself keeps each account’s data apart (Postgres row-level security), not only the application code.</li>
           <li>Failed-payment retries are included. Kill Bill includes them too.</li>
           <li>Hardcount signs and timestamps its webhooks itself, with no separate webhook service to run.</li>

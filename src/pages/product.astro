@@ -12,18 +12,24 @@ import { shots, showShot } from '../data/media';
 // matches them; until then those blocks show text only.
 const blocks = [
   {
+    id: 'credit',
+    title: 'Sell prepaid credit',
+    body: 'A top-up sells a customer credit, at a discount if you like: "pay $90, get $100 of usage". They pay by card on a hosted page, or you charge their saved card or record a payment you received, and the credit is added when the payment arrives. Each later invoice is paid from the credit. You can refund the credit a customer has not used, and money returned in Stripe takes its credit back.',
+    shot: shots.credit,
+    links: [['Sell prepaid credit', doc('guides/sell-prepaid-credit.md')], ['Credits', doc('concepts/credits.md')]],
+  },
+  {
+    id: 'balance',
+    title: 'Let your gateway read what a customer has left',
+    body: 'One request returns a customer\'s credit after the usage so far in the period, priced. Your gateway reads it with a key that can only send usage and read balances, and stops serving a customer who has run out. Hardcount itself never refuses usage: the stop is your gateway\'s code, and the guide has a poller you can run.',
+    links: [['Stop usage when credit runs out', doc('stop-usage-when-credit-runs-out.md')], ['API keys', doc('api-keys.md')]],
+  },
+  {
     id: 'pricing',
     title: 'Price AI usage per model and token type',
     body: 'One meter (a counter) counts all your tokens. Each usage event carries labels, such as the model and the token type, and each combination of labels gets its own price. One API call loads ready-made prices in the style of Anthropic, OpenAI or Replicate.',
     shot: shots.pricing,
     links: [['Meters and prices', doc('concepts/meters-and-prices.md')], ['Bill for AI tokens by model', doc('guides/bill-for-ai-tokens.md')]],
-  },
-  {
-    id: 'credit',
-    title: 'Sell prepaid credit',
-    body: 'Sell "pay $9k, get $10k of usage". Each later invoice is paid from the credit, free credit before paid credit. Your app can read the live balance and stop serving a customer whose credit has run out.',
-    shot: shots.credit,
-    links: [['Credits', doc('concepts/credits.md')], ['Stop usage when credit runs out', doc('stop-usage-when-credit-runs-out.md')]],
   },
   {
     id: 'margin',
@@ -49,26 +55,16 @@ const blocks = [
   {
     id: 'subscriptions',
     title: 'Subscriptions and plans',
-    body: 'A subscription puts a customer on a plan. Around it:',
+    body: 'A subscription puts a customer on a plan and sets the billing period. Around it:',
     items: [
-      'Free trials, which you can extend.',
-      'Pausing collection: new invoices stay drafts until you resume.',
-      'Cancelling now, at the end of the period, or at a date you set.',
-      'Plan changes with proration: the customer pays only for the part of the period each price was active.',
-      'A different price for one customer (a price override), or credit. There are no coupons.',
-      'Billing thresholds: an invoice made early once the period\'s usage reaches a level you set.',
+      'A plan change takes effect at the end of the period, so no money moves in the middle of one.',
+      'Cancelling now, with a final invoice for the usage so far, or at the end of the period.',
+      'A different price for one customer (a price override). There are no coupons.',
       'Each customer’s usage and expected bill for this period, from a read-only address your app can show them. It never shows your provider cost.',
       'A team: invite people by email. Every member has full access; there are no roles yet.',
       'Test and live API keys, with test and live data kept apart.',
     ],
     links: [['Subscriptions', doc('concepts/subscriptions.md')], ['API keys', doc('api-keys.md')], ['The usage figure', doc('stop-usage-when-credit-runs-out.md') + '#the-same-figure-on-the-public-cost-page']],
-  },
-  {
-    id: 'testing',
-    title: 'Test a change before customers see it',
-    body: 'Move a test customer\'s clock forward and a month of billing happens in seconds: the invoice, the charge, the retries. Preview the next invoice. Everything runs in test mode until you switch to live.',
-    shot: shots.testclock,
-    links: [['Test clocks', doc('concepts/test-clocks.md')], ['Simulate months with a test clock', doc('guides/test-a-billing-change.md')]],
   },
   {
     id: 'developers',
@@ -86,13 +82,13 @@ const blocks = [
 ];
 ---
 <Base
-  title="Hardcount product: usage billing for AI products"
-  description="What Hardcount does: price AI usage per model, sell prepaid credit, see margin, invoice, get paid, and test with test clocks."
+  title="Hardcount product: prepaid usage billing for AI products"
+  description="What Hardcount does: sell prepaid credit, price AI usage per model, let your gateway read the balance, see margin, invoice and get paid."
 >
   <section class="top">
     <div class="wrap"><div class="prose">
       <h1>What Hardcount does</h1>
-      <p class="lede">Usage billing for AI products, from the usage event to the paid invoice, on your own servers.</p>
+      <p class="lede">Prepaid usage billing for AI products, from the credit a customer buys to the invoice it pays, on your own servers.</p>
       <nav class="jump" aria-label="On this page">
         {blocks.map((b) => <a href={`#${b.id}`}>{b.title}</a>)}
       </nav>

@@ -35,8 +35,7 @@ const rules = [
 const checks = [
   ['Accounts kept apart', 'Tests check the Postgres row-level security policies. Code that skips them fails a test until someone adds it to a list of allowed exceptions.', code('internal/arch/txbypass_allowlist_test.go')],
   ['One charge per invoice', 'When two workers race to charge an invoice, exactly one wins.', code('internal/invoice/auto_charge_claim_integration_test.go')],
-  ['A clean 13-month run', 'A test bills 13 months in a row, and after each month a read-only checker finds no inconsistent data.', code('internal/api/clock_soak_e2e_test.go')],
-  ['Generated cases for the money math', 'Property tests, which check a rule against many generated inputs, cover billing dates, pricing, proration, tax and the order credits are used in.', code('internal/domain/pricing_property_test.go')],
+  ['Generated cases for the money math', 'Property tests, which check a rule against many generated inputs, cover billing dates, pricing, tax and the order credits are used in.', code('internal/domain/pricing_property_test.go')],
   ['Every doc command runs', 'CI runs every command in “Send usage, get an invoice” against a real build.', doc('first-invoice.md')],
 ];
 ---
