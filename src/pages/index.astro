@@ -34,10 +34,10 @@ const jsonLd = {
 
 const demoEnd = `━━━ Done: every step above ran and was checked ━━━
 
-  <span class="ok">✓</span> One call loaded a price for each model and token type
-  <span class="ok">✓</span> LiteLLM-shaped calls to two models became usage events, with no SDK
-  <span class="ok">✓</span> Hardcount recorded what each usage event cost you
-  <span class="ok">✓</span> A test clock moved one month, and Hardcount made the invoice and its PDF
+  <span class="ok">✓</span> You sold ACME Corp $50.00 of prepaid credit, with no card
+  <span class="ok">✓</span> LiteLLM-shaped calls became usage, priced for each model and token type
+  <span class="ok">✓</span> What ACME Corp has left, as your gateway reads it with a usage-only key
+  <span class="ok">✓</span> The invoice issued and paid from credit, and its PDF
   <span class="ok">✓</span> Your margin on this customer, by model
 
     Invoice:  http://localhost:8080/invoices/hc_inv_…
@@ -81,7 +81,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
   <section id="looks">
     <div class="wrap">
       <h2>What it looks like</h2>
-      <p class="prose muted">One month of AI usage for one customer, from the demo in test mode. The dates are a month ahead because the demo moves a test clock (a pretend clock for test customers) forward a month. The commands to run the demo yourself are below, in <a href="#try">Run it locally</a>.</p>
+      <p class="prose muted">From the demo, in test mode: a customer who bought $50.00 of credit and used $5.73 of it. The commands to run the demo yourself are below, in <a href="#try">Run it locally</a>.</p>
       {showVideos && <Video video={videos.walkthrough} />}
       {/* Two screenshots under one switch, so the section stays short. Without
           JavaScript the switch stays hidden and both show, one under the other. */}
@@ -91,7 +91,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
           <button type="button" role="tab" id="tab-margin" aria-controls="shot-margin" aria-selected="false" tabindex="-1">Your margin</button>
         </div>
         <figure id="shot-invoice" role="tabpanel" aria-labelledby="tab-invoice">
-          <figcaption><strong>The demo invoice.</strong> One line per model and token type, priced per million tokens.</figcaption>
+          <figcaption><strong>The demo invoice.</strong> One line per model and token type, priced per million tokens, and paid from the customer’s credit.</figcaption>
           <Shot shot={shots.invoice} />
         </figure>
         <figure id="shot-margin" role="tabpanel" aria-labelledby="tab-margin">
@@ -168,7 +168,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
 cd hardcount/deploy/compose
 ./quickstart.sh
 ./quickstart.sh demo`} />
-      <p class="prose"><code>./quickstart.sh</code> prints your dashboard address and sign-in, and saves them in <code>quickstart-credentials.json</code>. The demo then sets prices for AI tokens, sends a customer’s token usage the way LiteLLM does, moves a test clock to the end of the month, and makes the invoice, its PDF and your margin report.</p>
+      <p class="prose"><code>./quickstart.sh</code> prints your dashboard address and sign-in, and saves them in <code>quickstart-credentials.json</code>. The demo then sets prices for AI tokens, sells a test customer $50.00 of prepaid credit, sends their token usage the way LiteLLM does, shows the credit left as your gateway reads it, and issues the invoice, which the credit pays.</p>
       <p class="prose">The demo ends like this, with links to open in the dashboard:</p>
       <Code class="out" copy={false} label="The end of the demo's output" html={demoEnd} />
       <p class="prose">Done? <code>./quickstart.sh stop</code> stops Hardcount and keeps your data. <code>./quickstart.sh destroy</code> stops it and deletes the data.</p>

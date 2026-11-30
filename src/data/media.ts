@@ -42,4 +42,6 @@ export const videos = {
 } satisfies Record<string, Video>;
 
 export const showShot = (s: Shot) => s.live || MEDIA_READY;
-export const showVideos = MEDIA_READY;
+// The walkthrough video shows an earlier dashboard, so it stays hidden until
+// it is recorded again.
+export const showVideos = false;

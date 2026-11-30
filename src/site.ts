@@ -12,9 +12,10 @@ export const RELEASE_DATE = '23 Nov 2026';
 // The release's entry in the changelog page ("## [0.10.0] - 2026-11-23").
 export const WHATS_NEW = `/docs/project/changelog/#${RELEASE.slice(1).replaceAll('.', '')}---${RELEASE_ISO}`;
 // Screenshots and videos of the dashboard, listed in src/data/media.ts. The
-// ones marked `live` match the release now. The rest, and the videos, show
-// only once this is true: flip it with the release bump whose UI they show,
-// after copying the files in and setting each width and height to the file's.
+// ones marked `live` match the release now. The rest show only once this is
+// true: flip it with the release bump whose UI they show, after copying the
+// files in and setting each width and height to the file's. The video has
+// its own switch there.
 export const MEDIA_READY = true;
 import { sections, movedToSite } from '../scripts/docs-map.mjs';
 
