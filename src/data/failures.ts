@@ -8,8 +8,8 @@ export const failures = [
     id: 'charged-twice',
     title: 'A customer was charged twice for one invoice.',
     short: 'Each charge attempt carries a fixed ID (an idempotency key), so if it is sent again, Stripe treats it as the same charge, not a new one.',
-    body: 'Each charge attempt carries a fixed ID (an idempotency key), so if Hardcount resends that attempt, Stripe treats it as the same charge. Only one charge runs for an invoice at a time.',
-    left: 'When Stripe’s answer is lost, Hardcount looks for the payment at Stripe and charges again only when it finds none. If Stripe finishes the first charge after that, as can happen during an outage at Stripe, the customer pays twice. Hardcount spots the second payment and flags it for you to refund.',
+    body: 'Hardcount charges a card for a top-up, or for an invoice you make by hand. Each charge attempt carries a fixed ID (an idempotency key), so if Hardcount resends that attempt, Stripe treats it as the same charge. Only one charge runs for an invoice at a time.',
+    left: 'On an invoice you made, a charge can stay without a clear answer while you record a payment the customer made another way. If the card charge then succeeds, the customer has paid twice. Hardcount flags the second payment for you to refund.',
     link: { label: 'How card payments are handled', href: doc('payments.md') },
   },
   {
@@ -17,7 +17,7 @@ export const failures = [
     title: 'Stripe took the money, but our system says the payment failed.',
     short: 'When Stripe’s answer is unclear, the payment is marked “unknown”, not “failed”, and nothing more is charged until Hardcount has checked with Stripe.',
     body: 'When Stripe’s answer is unclear, Hardcount marks the payment “unknown”, not “failed”, and charges nothing more until it has checked with Stripe.',
-    left: 'If the connection drops before the charge reaches Stripe, Hardcount can’t tell that from a charge Stripe is still working on, so it waits a day before charging again. The cost is a day’s wait for the payment, not a wrong charge.',
+    left: 'Hardcount asks Stripe on its next billing run, usually within about an hour, and the payment reads “unknown” until then. If Stripe cannot show the payment, for example because your Stripe key was revoked, it stays “unknown” and nothing charges the invoice until you fix the connection.',
     link: { label: 'How card payments are handled', href: doc('payments.md') },
   },
   {

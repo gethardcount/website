@@ -169,14 +169,14 @@ export default defineConfig({
           { base: 'docs/api/endpoints', schema: './src/generated/openapi-integration.yaml', sidebar: { label: 'Endpoints', collapsed: true } },
         ]),
         starlightLlmsTxt({
-          description: 'Hardcount is an open-source (MIT), self-hosted usage-billing engine for AI products: it prices tokens per model, sells prepaid credit, shows margin per customer, makes invoices, and charges cards through Stripe.',
+          description: 'Hardcount is open-source (MIT), self-hosted prepaid-credit billing for teams that resell AI model access through an LLM gateway such as LiteLLM: customers buy credit by card through Stripe, Hardcount prices tokens per model, its gate tells the gateway when a customer’s credit has run out, and each month’s usage invoice is paid from the credit.',
           details: [
             `These docs describe Hardcount ${RELEASE}. The API reference is the OpenAPI spec below.`,
             '',
             `- [OpenAPI spec](${SITE}/openapi.yaml): every endpoint, request and response; use it to generate a client`,
             `- [Product](${SITE}/product/): what Hardcount does`,
             `- [Pricing](${SITE}/pricing/): free and MIT-licensed; what running it costs`,
-            `- [Compare](${SITE}/compare/): Hardcount next to Stripe Billing, Lago, OpenMeter, Flexprice and Kill Bill`,
+            `- [Compare](${SITE}/compare/): Hardcount next to LiteLLM alone, Flexprice, Lago, OpenMeter and Stripe’s token billing`,
             `- [FAQ](${SITE}/faq/): cost, safety for real money, lock-in, who maintains it`,
           ].join('\n'),
           pageSeparator: PAGE_MARK,

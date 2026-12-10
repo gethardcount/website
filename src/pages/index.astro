@@ -15,6 +15,8 @@ const gets = [
   { lead: 'Every model on one meter.', rest: 'All token usage goes to one meter (the counter for what you sell), and each model and token type gets its own price.', link: ['Price per model', '/product/#pricing'] },
   { lead: 'One free edition.', rest: 'MIT, with no paid edition: every feature is in the same code.', link: ['Licence', '/docs/project/license/'] },
   { lead: 'Light to run.', rest: 'One Go program and Postgres, plus Redis for rate limits, on your own servers.', link: ['Self-host', '/docs/self-host/overview/'] },
+  { lead: 'The stop at zero is included.', rest: 'Your gateway asks Hardcount before each call, and refuses a customer whose credit has run out. A LiteLLM plugin does it for you.', link: ['Stop at zero', '/product/#gate'] },
+  { lead: 'Customers top up themselves.', rest: 'Each customer’s credit page shows what they have left and, once you turn it on, sells them more by card.', link: ['The credit page', '/product/#credit-page'] },
 ];
 
 // Only true fields: what it is, that it is free, its licence and version.
@@ -22,7 +24,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Hardcount',
-  description: 'Open-source prepaid usage billing for AI products, on your own servers.',
+  description: 'Open-source prepaid credit for AI usage, checked by your gateway, on your own servers.',
   url: 'https://gethardcount.com/',
   applicationCategory: 'BusinessApplication',
   softwareVersion: RELEASE.slice(1),
@@ -44,15 +46,15 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
     Customer: http://localhost:8080/customers/hc_cus_…`;
 ---
 <Base
-  title="Hardcount: open-source prepaid usage billing for AI"
-  description="Open-source prepaid usage billing for AI products, on your own servers. Sell credit, price tokens per model, and let your gateway read what each customer has left."
+  title="Hardcount: open-source prepaid credit for AI usage"
+  description="Open-source prepaid credit for AI usage, on your own servers. Customers buy credit by card, Hardcount prices tokens per model, and your gateway refuses a customer whose credit has run out."
   jsonLd={jsonLd}
 >
   <section class="hero">
     <div class="wrap">
-      <h1>Prepaid usage billing for AI products, <span class="accent">on your own servers.</span></h1>
-      <p class="lede prose">Sell a customer credit, which they pay for by card on a hosted page. Your LLM gateway sends each call’s tokens, Hardcount prices them per model, and your gateway reads what the customer has left. Stripe charges the card.</p>
-      <p class="fit prose">For teams that resell model access to their own customers through an LLM gateway such as LiteLLM, and can run Postgres. Not for per-seat pricing or a payment processor other than Stripe.</p>
+      <h1>Prepaid credit for AI usage, checked by your gateway, <span class="accent">on your own servers.</span></h1>
+      <p class="lede prose">Your customers buy credit by card: on a top-up from you, or on their own credit page. Your gateway sends each call’s tokens, Hardcount prices them per model, and your gateway asks Hardcount whether the customer still has credit. Each month Hardcount invoices the usage and pays the invoice from the credit.</p>
+      <p class="fit prose">For teams that resell model access to their own customers through an LLM gateway such as LiteLLM. Hardcount does that one job. It is not a general subscription billing system: a plan has no fixed fee, and usage is never charged to a card.</p>
       <div class="actions">
         <a class="btn btn-primary" href={QUICK_START}>Run it locally</a>
         <a class="btn btn-quiet" href={START_HERE}>Talk to the maintainer</a>
@@ -68,10 +70,10 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
     <div class="wrap">
       <h2>How it works</h2>
       <ol class="steps">
-        <li><strong>You sell credit.</strong> A top-up is an invoice for credit. The customer pays it by card on a hosted page, or you charge their saved card or record a payment you received. The credit is added when the payment arrives. <a href={doc('guides/sell-prepaid-credit.md')}>Sell prepaid credit →</a></li>
+        <li><strong>Your customers buy credit.</strong> A top-up is an invoice for credit. The customer pays it by card on its page, or you charge their saved card or record a payment you received. Customers can also buy credit on their own credit page, once you turn that on. The credit is added when the payment arrives. <a href={doc('guides/sell-prepaid-credit.md')}>Sell prepaid credit →</a></li>
         <li><strong>Your gateway sends usage.</strong> One event for each AI call, with its model and tokens. A <a href={doc('integrations/litellm.md')}>LiteLLM proxy</a> sends them for you.</li>
-        <li><strong>Hardcount prices it, and your gateway reads what is left.</strong> Each model and token type has its own price. One request returns a customer’s credit after the usage so far, so your gateway can stop serving a customer who has run out. Hardcount itself never refuses usage. <a href={doc('stop-usage-when-credit-runs-out.md')}>Stop usage when credit runs out →</a></li>
-        <li><strong>The invoice is paid from the credit.</strong> At the end of each billing period Hardcount makes the invoice and its PDF. Credit pays it first, and Stripe charges the saved card for what credit does not cover.</li>
+        <li><strong>Hardcount prices it, and your gateway asks before each call.</strong> Each model and token type has its own price. Before a call, your gateway asks Hardcount whether the customer still has credit, and refuses the call when the answer is no. With LiteLLM, a plugin does this. Hardcount itself never refuses usage, and a customer can go a few seconds past zero. <a href={doc('stop-usage-when-credit-runs-out.md')}>Stop usage when credit runs out →</a></li>
+        <li><strong>The invoice is paid from the credit.</strong> At the end of each calendar month Hardcount makes the usage invoice and its PDF, and pays it from the credit. No card is charged for usage: what the credit does not cover is taken from the customer’s next credit purchase.</li>
       </ol>
       <UsageCurl />
       <p class="prose">There are no SDKs yet. <a href={doc('first-invoice.md')}>Send usage, get an invoice →</a> does every request with curl, step by step.</p>
@@ -109,22 +111,24 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
         <div>
           <h3>A good fit if</h3>
           <ul>
-            <li>You resell AI model access to your own customers through an LLM gateway such as LiteLLM, and want them to pay before they use it.</li>
-            <li>You charge by usage, priced per model and token type.</li>
-            <li>You want billing on your own servers, with usage and invoices in your own Postgres. Stripe still sees each charge, and the invoice lines too if you use Stripe Tax.</li>
+            <li>You resell AI model access to your own customers through an LLM gateway such as LiteLLM, and sell them prepaid credit that their usage draws down.</li>
+            <li>You charge by usage, priced per token by model and token type.</li>
+            <li>You want billing on your own servers, with usage and invoices in your own Postgres. Stripe still sees each card payment and the paying customer’s details. With Stripe Tax it also sees the lines it taxes: credit purchases and invoices you make by hand, never usage.</li>
             <li>You are comfortable running a server, Postgres and Redis yourself.</li>
           </ul>
         </div>
         <div>
           <h3>Not a fit if you need</h3>
           <ul>
-            <li>Simple per-seat pricing paid by card. Stripe Billing already does that well.</li>
-            <li>A payment processor other than Stripe.</li>
+            <li>A monthly or per-seat fee, or usage charged to a card after the month. A plan bills only usage, and credit pays it. Stripe Billing does subscriptions well.</li>
+            <li>Tiered or volume prices, or more than one plan for a customer. Each price is a rate per unit.</li>
+            <li>Automatic top-up, or an email to the customer when their credit runs low. The low-credit warning goes to your webhook, and your own code can sell more credit when it arrives.</li>
+            <li>A payment processor other than Stripe, or a way to pay online other than a card.</li>
             <li>Marketplace payouts split between sellers.</li>
             <li>Revenue recognition or accounting reports.</li>
             <li>Quotes or multi-phase contracts for sales-led deals.</li>
             <li>Coupons, discount codes or minimum-spend contracts.</li>
-            <li>A customer portal. Customers pay on a hosted invoice page instead.</li>
+            <li>A customer portal with usage, invoices or saved cards. The customer’s credit page shows the credit left and sells more.</li>
           </ul>
         </div>
       </div>
@@ -147,7 +151,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
   <section id="why">
     <div class="wrap">
       <h2>Why Hardcount</h2>
-      <p class="prose big">A usage bill looks like arithmetic: count what each customer used, multiply by the price, charge the card. The real work is in what can go wrong.</p>
+      <p class="prose big">A usage bill looks like arithmetic: count what each customer used, multiply by the price, take it from their credit. The real work is in what can go wrong.</p>
       <div class="cards">
         {failures.map((c) => (
           <a class="card case" href={`/reliability/#${c.id}`}>
@@ -183,7 +187,7 @@ cd hardcount/deploy/compose
       <h2>Before you decide</h2>
       <ul class="more-list">
         <li><strong>Running it for real:</strong> one VM with Docker Compose, or two or more copies behind a load balancer. <a href={doc('self-host.md')}>Self-host →</a></li>
-        <li><strong>What is not built yet,</strong> and what comes next. <a href={doc('roadmap.md')}>Roadmap →</a></li>
+        <li><strong>What Hardcount does not do,</strong> and which other product does. <a href="/compare/#what-hardcount-does-not-do-and-who-does">Compare →</a></li>
         <li><strong>Questions?</strong> Lock-in, safety for real money, who maintains it. <a href="/faq/">FAQ →</a></li>
       </ul>
     </div>

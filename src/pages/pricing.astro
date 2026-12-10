@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import TryIt from '../components/TryIt.astro';
 import { doc, START_HERE, CONTACT_EMAIL } from '../site';
 
-// Stripe's figures, checked on 2026-10-31: Billing's pay-as-you-go fee is
-// 0.7% of billing volume (stripe.com/billing/pricing), and the card fee for a
-// domestic US card is 2.9% + 30¢ (stripe.com/pricing).
+// Stripe's figures. Billing's pay-as-you-go fee is 0.7% of billing volume
+// (stripe.com/billing/pricing), checked on 2026-12-10 in the hardcount repo's
+// docs/why-hardcount.md. The card fee for a domestic US card is 2.9% + 30¢
+// (stripe.com/pricing), checked on 2026-10-31.
 const volumes = [10_000, 100_000, 1_000_000];
 const usd = (n: number) => '$' + n.toLocaleString('en-US');
 ---

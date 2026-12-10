@@ -253,8 +253,6 @@ export const objects = [
   ['CreditLedgerEntry', 'credit-ledger-entry'],
   ['CreditBalance', 'credit-balance'],
   ['PaymentMethod', 'payment-method'],
-  ['DunningPolicy', 'dunning-policy'],
-  ['DunningRun', 'dunning-run'],
   ['WebhookEndpoint', 'webhook-endpoint'],
   ['WebhookEvent', 'webhook-event'],
 ];

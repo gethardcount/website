@@ -2,197 +2,99 @@
 import Base from '../layouts/Base.astro';
 import TryIt from '../components/TryIt.astro';
 import { doc, code } from '../site';
+import { CHECKED, intro, pick, columns, rows, footnote, notInTable, otherGateways, notDone, sources } from '../data/compare';
 
-// Every claim about another project has a source under its card. Checked on
-// CHECKED unless a source is marked with an earlier date (those come from
-// the hardcount repo's docs/comparison.md at the release).
-const CHECKED = '2026-10-31';
-
-// Six questions people ask first. ¹ marks our reading of a project's spec,
-// which its docs do not state.
-const columns = ['Hardcount', 'Stripe Billing', 'Lago', 'OpenMeter', 'Flexprice', 'Kill Bill'];
-const rows: [string, string[]][] = [
-  ['Licence', ['MIT, one edition', 'Closed source, hosted', 'AGPL-3.0; premium features need a licence key', 'Apache-2.0', 'AGPL-3.0 at the root; the core services need an Enterprise licence in production', 'Apache-2.0; the Aviate plugin is commercial']],
-  ['Payment providers', ['Stripe, cards only', 'Stripe, with the payment methods your account allows', 'Stripe, GoCardless, Cashfree, Adyen, Moneyhash', 'Stripe, through Stripe Invoicing', 'Stripe, Razorpay, Nomod, Moyasar, Paddle, Whop, Chargebee', 'Plugins for Adyen, Braintree, Qualpay, Stripe, Hyperswitch']],
-  ['A price per model and token type on one meter', ['Yes', 'Not in basic usage billing; Stripe points you to Metronome', 'Yes, with charge filters', 'A separate feature (a filtered meter) for each combination¹', 'A separate feature (a filtered meter) for each combination', 'No labels on usage; one unit type per combination¹']],
-  ['Failed-payment retries', ['Included', 'Included (Smart Retries)', 'A premium add-on, on request', 'None of its own; Stripe Invoicing collects', 'No schedule found; a manual retry per invoice', 'Included, with overdue states']],
-  ['Services to run', ['5 in the Compose file', 'None: hosted', '8, one of them a one-off migration', '11, “not a production topology”', '9 by default', '3']],
-];
-
-type Source = [string, string];
-const peers: { name: string; ahead: string; lines: string[]; sources: Source[] }[] = [
-  {
-    name: 'Stripe Billing',
-    ahead: 'hosted, with nothing to run',
-    lines: [
-      'Stripe Billing is a hosted service, so there is no server to run. Simple per-seat pricing paid by card is a job it already does well.',
-      'Its pay-as-you-go plan takes 0.7% of what you bill. Its basic usage-based billing has no dimensional pricing (one meter with a different rate for each model and token type); Stripe’s docs point you to Metronome for that. Metronome is now part of Stripe.',
-      'Hardcount does the billing itself, and uses Stripe to charge the card, and to work out tax if you turn on Stripe Tax. There is no guide for moving from Stripe Billing yet.',
-    ],
-    sources: [
-      ['Stripe Billing pricing (0.7%, Smart Retries)', 'https://stripe.com/billing/pricing'],
-      ['Basic usage-based billing compared with Metronome', 'https://docs.stripe.com/billing/subscriptions/usage-based/compare-metronome'],
-      ['Stripe completes the Metronome acquisition', 'https://stripe.com/newsroom/news/stripe-completes-metronome-acquisition'],
-    ],
-  },
-  {
-    name: 'Lago',
-    ahead: 'more payment providers and methods',
-    lines: [
-      'Lago takes payments through Stripe, GoCardless, Cashfree, Adyen and Moneyhash; its code also supports Flutterwave. Through Stripe it also takes bank debits such as SEPA, ACH and BACS.',
-      'It prices by event properties too, with charge filters. It lists 8 SDKs; the Java and C# ones are archived.',
-      'Its licence is AGPL-3.0. A licence key unlocks premium features such as invoice preview and recurring wallet top-ups; automatic retries of failed payments are a premium add-on, on request. There is no guide for moving from Lago yet.',
-    ],
-    sources: [
-      ['Payment integrations', 'https://getlago.com/docs/integrations/introduction'],
-      ['Payment providers in the code (customer.rb)', 'https://github.com/getlago/lago-api/blob/8466d0c3ed9c5f160256bde7017b65e1742cccc8/app/models/customer.rb#L137'],
-      ['Stripe payment methods', 'https://getlago.com/docs/integrations/payments/stripe/payments'],
-      ['Charge filters', 'https://getlago.com/docs/guide/plans/charges/charges-with-filters'],
-      ['Licence (AGPL-3.0)', 'https://github.com/getlago/lago/blob/cb09fc11f217145b3595e43e3de4ef0824715bdf/LICENSE'],
-      ['Automatic dunning: premium add-on', 'https://getlago.com/docs/guide/dunning/automatic-dunning'],
-      ['Invoice preview: premium', 'https://getlago.com/docs/guide/invoicing/previews'],
-      ['Recurring top-ups: premium', 'https://getlago.com/docs/guide/wallet-and-prepaid-credits/wallet-top-up-and-void'],
-      ['Compose file (8 services)', 'https://github.com/getlago/lago/blob/cb09fc11f217145b3595e43e3de4ef0824715bdf/docker-compose.yml#L90'],
-      ['SDKs (checked 2026-10-12)', 'https://getlago.com/docs/developers#sdks-and-clients'],
-    ],
-  },
-  {
-    name: 'OpenMeter',
-    ahead: 'the payment methods your Stripe account allows',
-    lines: [
-      'OpenMeter is now part of Kong, and stays Apache-2.0.',
-      'With its Stripe app, OpenMeter collects through Stripe Invoicing, so an invoice uses the customer’s default payment method or the methods allowed by your Stripe invoice settings. Stripe’s Invoicing fee applies.',
-      'It has SDKs for JavaScript, Python and Go, all pre-release, and an endpoint that simulates an invoice.',
-      'The open-source version has no operator UI, and its Compose file runs 11 services, described as “not a production topology”.',
-    ],
-    sources: [
-      ['Kong acquires OpenMeter', 'https://konghq.com/blog/news/kong-acquires-openmeter'],
-      ['Stripe invoices in the code (invoice.go)', 'https://github.com/openmeterio/openmeter/blob/24eece4506f1d7643e1def70e0dc6548b301e82b/openmeter/app/stripe/client/invoice.go#L24-L55'],
-      ['Stripe invoicing', 'https://openmeter.io/docs/integrations/stripe/invoicing'],
-      ['README: licence, and no operator UI', 'https://github.com/openmeterio/openmeter/blob/24eece4506f1d7643e1def70e0dc6548b301e82b/README.md#L41'],
-      ['SDKs (checked 2026-10-12)', 'https://github.com/openmeterio/openmeter/blob/e00163c4b8a0726198c95a9ccb158d38ea8c05b8/README.md#L51'],
-      ['Invoice simulate endpoint (checked 2026-10-12)', 'https://github.com/openmeterio/openmeter/blob/e00163c4b8a0726198c95a9ccb158d38ea8c05b8/api/openapi.yaml#L1606-L1615'],
-      ['Quickstart Compose file (11 services)', 'https://github.com/openmeterio/openmeter/blob/24eece4506f1d7643e1def70e0dc6548b301e82b/quickstart/docker-compose.yaml'],
-      ['Stripe Invoicing pricing (checked 2026-10-23)', 'https://stripe.com/invoicing/pricing'],
-    ],
-  },
-  {
-    name: 'Flexprice',
-    ahead: 'more payment gateways, and wallets with auto top-up',
-    lines: [
-      'Flexprice connects to Stripe, Razorpay, Nomod, Moyasar, Paddle, Whop and Chargebee. With Chargebee, it sends invoices there and Chargebee collects the payment.',
-      'Its wallets have prepaid and promotional credits, auto top-up, expiry and a real-time balance. It has SDKs for Go, Python and TypeScript, and previews subscription changes.',
-      'Its root licence is AGPL-3.0, but the services that ingest events, make invoices and run wallets are under a licence that allows production use only with a Flexprice Enterprise licence.',
-    ],
-    sources: [
-      ['Payment gateways in the code', 'https://github.com/flexprice/flexprice/blob/0f02b623f87bad87d132b391bc83f192ea12c20d/internal/types/payment_gateway.go#L11-L19'],
-      ['Integrations, including Chargebee', 'https://docs.flexprice.io/integrations/introduction'],
-      ['Enterprise licence (internal/ee)', 'https://github.com/flexprice/flexprice/blob/0f02b623f87bad87d132b391bc83f192ea12c20d/internal/ee/LICENSE'],
-      ['Per-model token pricing, one feature each', 'https://docs.flexprice.io/cookbooks/pricing-teardowns/openai-pricing'],
-      ['Compose file', 'https://github.com/flexprice/flexprice/blob/0f02b623f87bad87d132b391bc83f192ea12c20d/docker-compose.yml'],
-      ['Wallets (checked 2026-10-23)', 'https://docs.flexprice.io/docs/wallet/prepaid-and-promotional'],
-      ['SDKs (checked 2026-10-12)', 'https://docs.flexprice.io/developers/sdks/overview'],
-    ],
-  },
-  {
-    name: 'Kill Bill',
-    ahead: 'the fewest services, and many payment plugins',
-    lines: [
-      'Kill Bill’s Compose file runs 3 services. It has plugins for Adyen, Braintree, Qualpay, Stripe and Hyperswitch, and clients in Java, PHP, Python, Ruby, Node and Go.',
-      'It includes failed-payment retries with overdue states, and a dry run that previews subscription changes.',
-      'Its licence is Apache-2.0. The open-source core takes usage summaries per subscription through its API, and its docs ask for one summary per subscription per day; a commercial plugin, Aviate, adds raw-event metering, wallets and coupons.',
-    ],
-    sources: [
-      ['Kill Bill and Aviate', 'https://killbill.io/kill-bill-vs-aviate'],
-      ['Usage: one summary per subscription per day', 'https://apidocs.killbill.io/usage'],
-      ['Compose file (3 services)', 'https://github.com/killbill/killbill-cloud/blob/3372bb144de60eea3e225f8557a25dbb470fe1e7/docker/compose/docker-compose.kb.yml#L5-L39'],
-      ['Retry schedule (PaymentConfig.java)', 'https://github.com/killbill/killbill/blob/52e2f55f103baf0703ddee71e10a7036595fc851/util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java#L31-L34'],
-      ['Payment plugins', 'https://github.com/killbill/killbill-docs/blob/f3ea39f87593266e6101d6cdac3bd1654d00aa10/userguide/tutorials/plugin_introduction.adoc#L152'],
-      ['Clients (checked 2026-10-12)', 'https://github.com/killbill/slate/blob/4ad3bbf6c2fd4a02bc8f052bd26ae5b1c2174843/source/includes/_index.md#L10-L12'],
-      ['Dry run (checked 2026-10-12)', 'https://github.com/killbill/killbill-docs/blob/d8dade1b7c8eaba715a94a909fd1232361fbb738/userguide/subscription/includes/invoicing-dry-run.adoc#L3-L9'],
-    ],
-  },
-];
-
-const hosted: Source[] = [
-  ['Orb pricing', 'https://www.withorb.com/pricing'],
-  ['Metronome pricing', 'https://metronome.com/pricing'],
-  ['Chargebee pricing', 'https://www.chargebee.com/pricing/'],
-];
+// The words and the data are in src/data/compare.ts, copied from the hardcount
+// repo's docs/comparison.md. This turns one of its strings into HTML: `code`,
+// **bold** and [text](link), where "doc:" is a docs page and "code:" a file in
+// the repo at the release.
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const href = (u: string) => (u.startsWith('doc:') ? doc(u.slice(4)) : u.startsWith('code:') ? code(u.slice(5)) : u);
+const md = (s: string) =>
+  esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, text, url) => `<a href="${href(url)}">${text}</a>`);
 ---
 <Base
-  title="Hardcount vs Stripe Billing, Lago, OpenMeter, Flexprice, Kill Bill"
-  description="Where Hardcount differs from Stripe Billing and four open-source billing engines, and where each of them is ahead, with sources."
+  title="Hardcount vs LiteLLM alone, Flexprice, Lago, OpenMeter and Stripe’s token billing"
+  description="Six ways to sell prepaid credit for AI usage when you run LiteLLM: Hardcount, LiteLLM alone, Flexprice, Lago, OpenMeter and Stripe’s token billing, with sources."
 >
   <section class="top">
     <div class="wrap"><div class="prose">
       <h1>How Hardcount compares</h1>
-      <p class="lede">How Hardcount differs from Stripe Billing and four open-source billing projects. It runs on your own servers and uses Stripe to charge the card.</p>
-      <p>Hardcount is pre-1.0 and has no production users yet. Stripe Billing and the four projects below are in production use at other companies. Weigh everything here with that in mind.</p>
-      <p class="small muted">Checked on {CHECKED}, except where a source gives an earlier date. Projects change: re-check any point you plan to rely on. Each project’s sources are under its card.</p>
+      <p class="lede" set:html={md(intro[0])} />
+      <p set:html={md(intro[1])} />
+      <p class="small muted" set:html={md(intro[2])} />
     </div></div>
   </section>
 
-  <section id="table">
+  <section id="which-to-pick">
+    <div class="wrap"><div class="prose">
+      <h2>Which to pick</h2>
+      <ul class="pick">
+        {pick.map((p) => <li set:html={md(p)} />)}
+      </ul>
+    </div></div>
+  </section>
+
+  <section id="the-comparison">
     <div class="wrap">
-      <h2>Side by side</h2>
-      <p class="swipe-hint">Swipe the table sideways for Lago, OpenMeter, Flexprice and Kill Bill.</p>
-      <div class="table-box" tabindex="0" role="region" aria-label="Side-by-side comparison; scrolls sideways on a small screen">
-        <table>
+      <h2>The comparison</h2>
+      <p class="swipe-hint">Scroll the table sideways for every column.</p>
+      <div class="table-box" tabindex="0" role="region" aria-label="The comparison; scrolls sideways">
+        <table class="cmp">
           <thead><tr><th scope="col"><span class="sr-only">Question</span></th>{columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
           <tbody>
             {rows.map(([q, cells]) => (
-              <tr><th scope="row">{q}</th>{cells.map((c, i) => <td class:list={{ us: i === 0 }}>{c}</td>)}</tr>
+              <tr><th scope="row">{q}</th>{cells.map((c, i) => <td class:list={{ us: i === 0 }} set:html={md(c)} />)}</tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="prose not-compared">Not compared here: Orb, Metronome (now part of Stripe) and Chargebee are hosted services that charge a share of what you bill, about 0.6–0.8% on their published plans. Sources: {hosted.map(([label, href], i) => <>{i > 0 && ', '}<a href={href}>{label}</a></>)}.</p>
-      <p class="small muted note">¹ Our reading of the project’s API spec; its docs do not say it. “None found” means a search of the project’s source and docs found nothing. Hardcount’s column: <a href={doc('ai-pricing.md')}>AI pricing</a>, <a href={doc('payments.md')}>payment failure handling</a>, <a href={code('deploy/compose/docker-compose.yml')}>its Compose file</a> (Postgres, Redis, Hardcount, the dashboard and nginx).</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="peers">
-        {peers.map((p) => (
-          <article class="card">
-            <h2>{p.name}</h2>
-            <p class="ahead">Ahead on: {p.ahead}</p>
-            {p.lines.map((l) => <p>{l}</p>)}
-            <details class="sources">
-              <summary>Sources</summary>
-              <ul>{p.sources.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
-            </details>
-          </article>
-        ))}
-      </div>
+      <p class="small muted note prose" set:html={md(footnote)} />
     </div>
   </section>
 
   <section>
     <div class="wrap two">
-      <div>
-        <h2>Where Hardcount differs</h2>
-        <ul>
-          <li>One MIT licence, and every feature is in it.</li>
-          <li>On most API requests, the database itself keeps each account’s data apart (Postgres row-level security), not only the application code.</li>
-          <li>Failed-payment retries are included. Kill Bill includes them too.</li>
-          <li>Hardcount signs and timestamps its webhooks itself, with no separate webhook service to run.</li>
-          <li>Its performance numbers come with the hardware and method used to measure them: <a href={doc('scale.md')}>How it scales</a>.</li>
-        </ul>
+      <div id="not-in-the-table">
+        <h2>Not in the table</h2>
+        <p>{notInTable.intro}</p>
+        <ul>{notInTable.items.map((i) => <li set:html={md(i)} />)}</ul>
       </div>
-      <div>
-        <h2>Where another project is ahead</h2>
-        <ul>
-          <li>Payment providers: Hardcount supports Stripe cards only.</li>
-          <li>SDKs: Hardcount has none yet.</li>
-          <li>Invoice preview: Hardcount’s leaves out tax and credits.</li>
-          <li>Fewest services: Kill Bill’s Compose file has three. Hardcount’s has five, including a front proxy (nginx, the web server that takes each request first and passes it on) that the others’ files don’t have.</li>
-          <li>Previewing a plan change: Flexprice and Kill Bill both do it, and Lago does with a premium licence.</li>
-        </ul>
+      <div id="if-you-would-rather-change-gateway">
+        <h2>If you would rather change gateway</h2>
+        <p>{otherGateways.intro}</p>
+        <ul>{otherGateways.items.map((i) => <li set:html={md(i)} />)}</ul>
       </div>
     </div>
+  </section>
+
+  <section id="what-hardcount-does-not-do-and-who-does">
+    <div class="wrap"><div class="prose">
+      <h2>What Hardcount does not do, and who does</h2>
+      <p set:html={md(notDone.intro)} />
+      <table class="gaps">
+        <thead><tr><th scope="col">Hardcount does not do</th><th scope="col">Who does</th></tr></thead>
+        <tbody>
+          {notDone.rows.map(([what, who]) => <tr><th scope="row">{what}</th><td>{who}</td></tr>)}
+        </tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <section id="sources">
+    <div class="wrap"><div class="prose">
+      <h2>Sources</h2>
+      <p>All checked on {CHECKED}.</p>
+      {sources.map((s) => (
+        <details class="sources">
+          <summary>{s.name}{s.at && <span class="at" set:html={` (${md(s.at)})`} />}</summary>
+          <ul>{s.items.map((i) => <li set:html={md(i)} />)}</ul>
+        </details>
+      ))}
+    </div></div>
   </section>
 
   <TryIt />
@@ -202,13 +104,19 @@ const hosted: Source[] = [
   .top { padding-top: 72px; }
   .lede { font-size: 20px; color: var(--ink-soft); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  section[id], div[id] { scroll-margin-top: 16px; }
 
-  /* The table scrolls inside its box on a small screen, with a shadow at the
-     edge that has more columns past it. */
-  /* Only shown when the table is wider than the screen. */
-  .swipe-hint { display: none; margin: 12px 0 0; font-size: 14px; color: var(--ink-soft); }
-  @media (max-width: 1080px) { .swipe-hint { display: block; } }
+  .pick { padding-left: 20px; }
+  .pick li { margin-bottom: 10px; }
+
+  /* The table scrolls inside its box, with a shadow at the edge that has more
+     columns past it. On a wide screen the box is wider than the text column,
+     centred on the page, so more of the six columns show at once. */
+  .swipe-hint { margin: 12px 0 0; font-size: 14px; color: var(--ink-soft); }
+  @media (min-width: 1640px) { .swipe-hint { display: none; } }
   .table-box {
+    --box: min(1562px, calc(100vw - 2 * var(--gutter) - 16px));
+    width: max(100%, var(--box)); margin-left: calc((100% - max(100%, var(--box))) / 2);
     overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; margin-top: 20px;
     background:
       linear-gradient(to right, var(--card) 30%, transparent) left / 32px 100% no-repeat local,
@@ -218,32 +126,35 @@ const hosted: Source[] = [
       var(--card);
   }
   .table-box:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
-  table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 15px; line-height: 1.45; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; }
+  /* Each column is wide enough to read a cell of a few sentences. */
+  .cmp { min-width: 1560px; table-layout: fixed; }
+  .cmp thead th:first-child { width: 150px; }
   th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
   tbody tr:last-child > * { border-bottom: none; }
   thead th { font-weight: 600; background: var(--paper-2); }
-  tbody th { font-weight: 600; width: 15%; }
-  /* The question stays in view while the columns scroll on a phone. */
-  tbody th, thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); box-shadow: 1px 0 0 var(--rule); }
-  thead th:first-child { background: var(--paper-2); }
+  tbody th { font-weight: 600; }
+  /* The question stays in view while the columns scroll. */
+  .cmp tbody th, .cmp thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); box-shadow: 1px 0 0 var(--rule); }
+  .cmp thead th:first-child { background: var(--paper-2); }
   td.us { background: var(--paper-2); font-weight: 500; }
+  .cmp :global(code), .two :global(code), .sources :global(code) { overflow-wrap: anywhere; }
   .note { margin-top: 12px; }
 
-  .peers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .peers h2 { font-size: 26px; margin-bottom: 4px; }
-  .peers p { font-size: 16px; }
-  .ahead { color: var(--copper-ink); font-weight: 500; }
-  .sources { margin-top: auto; font-size: 15px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  .gaps { margin-top: 8px; border: 1px solid var(--rule); border-radius: 12px; border-collapse: separate; border-spacing: 0; background: var(--card); }
+  .gaps tbody th { width: 46%; }
+
+  .sources { font-size: 15px; border-top: 1px solid var(--rule); padding: 10px 0; }
   .sources summary { cursor: pointer; color: var(--ink-soft); font-weight: 500; padding: 4px 0; }
-  .sources ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
-  .sources a { overflow-wrap: anywhere; }
-  .card { display: flex; flex-direction: column; }
-  .not-compared { margin-top: 16px; font-size: 16px; }
+  .sources .at { font-weight: 400; }
+  .sources ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+  .sources :global(a) { overflow-wrap: anywhere; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
   .two h2 { font-size: 26px; }
   .two ul { padding-left: 20px; }
   .two li { margin-bottom: 10px; }
   @media (max-width: 900px) {
-    .peers, .two { grid-template-columns: 1fr; }
+    .two { grid-template-columns: 1fr; }
+    .cmp thead th:first-child { width: 120px; }
   }
 </style>

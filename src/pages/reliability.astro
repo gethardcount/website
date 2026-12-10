@@ -20,7 +20,7 @@ const rules = [
   },
   {
     title: 'For card charges, Stripe’s record decides what was paid.',
-    body: 'A charge with an unclear result is held while Hardcount checks Stripe for the payment. If Stripe shows none 24 hours after the attempt, the invoice is charged again.',
+    body: 'A charge is put on its invoice before it is confirmed, which is when money moves. If the result is unclear, nothing charges the invoice again until Stripe’s answer is known, from a webhook or from asking Stripe. A payment that was never confirmed is cancelled at Stripe, so it can never take money, and the next attempt starts a new one.',
     proof: 'Each case, and the known gaps, are listed in one place.',
     link: ['Card payment failure handling', doc('payments.md')],
   },
@@ -35,7 +35,7 @@ const rules = [
 const checks = [
   ['Accounts kept apart', 'Tests check the Postgres row-level security policies. Code that skips them fails a test until someone adds it to a list of allowed exceptions.', code('internal/arch/txbypass_allowlist_test.go')],
   ['One charge per invoice', 'When two workers race to charge an invoice, exactly one wins.', code('internal/invoice/auto_charge_claim_integration_test.go')],
-  ['Generated cases for the money math', 'Property tests, which check a rule against many generated inputs, cover billing dates, pricing, tax and the order credits are used in.', code('internal/domain/pricing_property_test.go')],
+  ['Generated cases for the money math', 'Property tests, which check a rule against many generated inputs, cover billing dates, tax and the order credits are used in.', code('internal/domain/billing_dates_property_test.go')],
   ['Every doc command runs', 'CI runs every command in “Send usage, get an invoice” against a real build.', doc('first-invoice.md')],
 ];
 ---
