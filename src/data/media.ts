@@ -16,12 +16,12 @@ export type Video = { name: string; w: number; h: number; label: string };
 
 export const shots = {
   invoice: {
-    name: 'invoice', w: 1952, h: 970, live: true,
-    alt: 'The lines of the demo invoice in the Hardcount dashboard: input, output and cache_read tokens for claude-sonnet-4.5, and input and output tokens for claude-haiku-4.5, each priced per 1M tokens. The subtotal is $5.73, $5.73 of credit is applied, and the amount due is $0.00.',
+    name: 'invoice', w: 1952, h: 1169, live: true,
+    alt: 'The lines of the demo invoice in the Hardcount dashboard: input, output and cache_read tokens for claude-sonnet-4.5, and input and output tokens for claude-haiku-4.5, each priced per 1M tokens and marked “Paid from prepaid credit”. The subtotal is $5.73, $5.73 of credit is applied, and the amount due is $0.00.',
   },
   margin: {
     name: 'margin', w: 1286, h: 747, live: true,
-    alt: 'The Margin card for the demo customer’s current period: $5.73 usage billed, $2.76 provider cost and 51.9% margin, with claude-sonnet-4.5 at 67.1% and claude-haiku-4.5 at 20.0%.',
+    alt: 'The Margin card for a customer sent the demo’s usage, for the current period: $5.73 usage billed, $2.76 provider cost and 51.9% margin, with claude-sonnet-4.5 at 67.1% and claude-haiku-4.5 at 20.0%.',
   },
   pricing: {
     name: 'pricing', w: 1952, h: 962, live: true,
