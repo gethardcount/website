@@ -17,7 +17,7 @@ export type Video = { name: string; w: number; h: number; label: string };
 export const shots = {
   invoice: {
     name: 'invoice', w: 1952, h: 1169, live: true,
-    alt: 'The lines of the demo invoice in the Hardcount dashboard: input, output and cache_read tokens for claude-sonnet-4.5, and input and output tokens for claude-haiku-4.5, each priced per 1M tokens and marked “Paid from prepaid credit”. The subtotal is $5.73, $5.73 of credit is applied, and the amount due is $0.00.',
+    alt: 'The lines of the demo invoice in the Hardcount dashboard: input, output and cache_read tokens for claude-sonnet-4.5, and input and output tokens for claude-haiku-4.5, each priced per 1M tokens and marked “Paid from prepaid credit”. Each line also reads “canceled mid-period”, because the demo ends the customer’s plan to make the invoice at once. The subtotal is $5.73, $5.73 of credit is applied, and the amount due is $0.00.',
   },
   margin: {
     name: 'margin', w: 1286, h: 747, live: true,

@@ -52,7 +52,7 @@ const PAGE_MARK = '\n\n<!-- hc-page -->\n\n';
 // llms.txt's notes then say what the files hold; the plugin's own note says
 // the complete file has all the docs, which it does not.
 const LLMS_NOTE_FROM = '- The complete documentation includes all content from the official documentation';
-const LLMS_NOTE_TO = '- llms-full.txt has every guide, concept and API page. Each endpoint is in the OpenAPI spec, /openapi.yaml. Design records, the changelog and contributor pages are left out.';
+const LLMS_NOTE_TO = '- llms-full.txt has every guide, concept and API page. Each endpoint is in the OpenAPI spec, /openapi.yaml. Records of past audits and test runs, the changelog and contributor pages are left out.';
 const llmsTrim = {
   name: 'hc-llms-trim',
   hooks: {
@@ -144,7 +144,7 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/og.png` } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
-        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Hardcount: open-source usage billing for AI products, on your own servers.' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Hardcount: prepaid credit for AI usage, on your own servers.' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#F6F0E4', media: '(prefers-color-scheme: light)' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#1B1814', media: '(prefers-color-scheme: dark)' } },
         { tag: 'script', attrs: cfBeaconAttrs },

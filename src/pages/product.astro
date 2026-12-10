@@ -27,7 +27,7 @@ const blocks = [
   {
     id: 'gate',
     title: 'Stop a customer whose credit has run out',
-    body: 'Before each call, your gateway asks Hardcount\'s gate whether to serve the customer, and refuses the call when the answer is no. It asks with a key that can only send usage, read a customer\'s credit and ask the gate. If you run LiteLLM, a plugin does this: one file next to your proxy\'s config. Hardcount itself never refuses usage, so a customer can go a little past zero: in 40 tries, a customer was refused 1 to 7 seconds after their credit ran out. That usage is invoiced, and their next credit purchase pays it.',
+    body: 'Before each call, your gateway asks Hardcount\'s gate whether to serve the customer, and refuses the call when the answer is no. It asks with a key that can only send usage, read a customer\'s credit and ask the gate. If you run LiteLLM, a plugin does this: one file next to your proxy\'s config. Hardcount itself never refuses usage, so a customer can go a little past zero: in 40 tries, a customer with few usage events was refused 1 to 7 seconds after their credit ran out, and with 1,000,000 events in the month it can take about 29 seconds. That usage is invoiced, and their next credit purchase pays it.',
     items: [
       'A warning before zero: when a customer\'s credit falls below a level you set, Hardcount sends a low-credit warning to your webhook. It emails the customer nothing.',
       'There is no automatic top-up. Your own code can sell the customer more credit when the warning arrives.',
@@ -51,7 +51,7 @@ const blocks = [
   {
     id: 'invoices',
     title: 'Invoices your customers can read',
-    body: 'Each month\'s usage invoice has one line per model and token type, and every line links to the usage events behind it. It comes with a PDF and a hosted invoice page the customer opens from a secure link, and the customer\'s credit pays it. Tax is on the credit purchase, at a flat rate you set or through Stripe Tax. A refund is recorded as a credit note.',
+    body: 'Each month\'s usage invoice has one line per model and token type, and in your dashboard each line opens the usage events on its meter. It comes with a PDF and a hosted invoice page the customer opens from a secure link, and the customer\'s credit pays it. Tax is on the credit purchase, at a flat rate you set or through Stripe Tax. A refund is recorded as a credit note.',
     shot: shots.invoice,
     links: [['Invoices', doc('concepts/invoices.md')], ['Set up tax', doc('ops/tax-calculation.md')]],
   },
