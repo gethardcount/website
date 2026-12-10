@@ -16,7 +16,7 @@ export const intro = [
 ];
 
 export const pick = [
-  '**Your customers buy credit by card through Stripe, see it on a page, and are refused at zero, on your own servers without a paid licence:** Hardcount. It is the youngest here, and a customer can go a few seconds past zero.',
+  '**Your customers buy credit by card through Stripe, see it on a page, and are refused at zero, on your own servers without a paid licence:** Hardcount. It is the youngest here, and a customer can go a little past zero before they are refused.',
   '**You take payment some other way and need only a spending cap per customer:** LiteLLM alone. Its budgets refuse a request over the cap.',
   '**You need automatic top-up:** Flexprice, Stripe’s token billing, Autumn or Credyt, or Lago with a premium licence. For Flexprice, read its Licence row first.',
   '**You need a monthly fee, tiered prices or more than one plan per customer:** see [who does what Hardcount does not](#what-hardcount-does-not-do-and-who-does).',
@@ -94,7 +94,7 @@ export const rows: [string, string[]][] = [
   [
     'What reads the usage',
     [
-      'Usage events from your gateway. The LiteLLM plugin sends one per call.',
+      'Usage events from your gateway. A LiteLLM proxy sends one for each call.',
       'LiteLLM itself: it records the cost of each request.',
       'Events sent to its API, from an SDK or from a collector program you run.',
       'Events sent to its API or SDKs.',
@@ -116,7 +116,7 @@ export const rows: [string, string[]][] = [
   [
     'Whether the balance is live',
     [
-      'Nearly: in 40 tries, a customer was refused 1 to 7 seconds after their credit ran out. With 1,000,000 usage events in a billing period, it can take about 29 seconds.',
+      'Nearly: in 40 tries, a customer with few usage events was refused 1 to 7 seconds after their credit ran out. With 1,000,000 usage events in a billing period, it can take about 29 seconds.',
       'Yes: budget checks read a live counter in Redis, and set aside a request’s estimated cost before sending it. The database copy is written every 60 seconds in the production setup it recommends.',
       'Yes, with the real-time balance, which their pricing page puts outside Open Source.',
       'Typically under a second after an event is counted, with a premium licence. Without one, the balance changes when an invoice is finalized.',
@@ -127,7 +127,7 @@ export const rows: [string, string[]][] = [
   [
     'A LiteLLM integration',
     [
-      'A plugin in Hardcount’s repository: it sends usage and asks the gate.',
+      'A plugin in Hardcount’s repository asks the gate before each call. LiteLLM’s own callback sends the usage.',
       'It is LiteLLM.',
       'Their docs describe three setups: an SDK callback, a proxy callback and a custom logger. We found none of them as code, in their repositories or LiteLLM’s¹.',
       'LiteLLM ships a Lago callback.',

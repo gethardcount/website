@@ -196,6 +196,7 @@ export const redirects = {
   '/docs/concepts/payments-and-retries/': '/docs/concepts/payments/',
   '/docs/concepts/tax/': '/docs/guides/tax/',
   '/docs/guides/email-setup/': '/docs/self-host/email-setup/',
+  '/docs/integrations/litellm/': '/docs/guides/litellm/',
   '/docs/project/contributing/': '/docs/contribute/contributing/',
   '/docs/internals/records/agent-prompting-standards/': '/docs/internals/records/',
 };
