@@ -37,7 +37,7 @@ const blocks = [
   {
     id: 'pricing',
     title: 'Price AI usage per model and token type',
-    body: 'One meter (a counter) counts all your tokens. Each usage event carries labels, such as the model and the token type, and each combination of labels gets its own price: a rate per unit. One call loads a ready-made price list for Anthropic\'s models, OpenAI\'s or both, at the list price plus a markup you set. For other models, you set each price yourself. When usage arrives that no price bills, the dashboard\'s Home page lists it, with a button to add the price. Until you add it, that usage is recorded and not billed, and the gate keeps serving it.',
+    body: 'One meter (a counter) counts all your tokens. Each usage event carries labels, such as the model and the token type, and each combination of labels gets its own price: a rate per unit. One call loads a ready-made price list for Anthropic\'s models, OpenAI\'s or both, at the list price plus a markup you set. For other models, you set each price yourself. When usage arrives that no price bills, the dashboard\'s Home page lists it, with a button to add the price. Until you add it, that usage is recorded, not billed and not taken from the customer\'s credit, so a customer with credit left is served however much of it they send.',
     shot: shots.pricing,
     links: [['Meters and prices', doc('concepts/meters-and-prices.md')], ['Bill for AI tokens by model', doc('guides/bill-for-ai-tokens.md')], ['Ready-made price lists', doc('ai-pricing.md') + '#ready-made-recipes']],
   },
