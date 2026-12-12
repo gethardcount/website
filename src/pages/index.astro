@@ -52,8 +52,9 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
 >
   <section class="hero">
     <div class="wrap">
-      <h1>Billing for AI usage, kept simple: <span class="accent">your customers pay first.</span></h1>
-      <p class="lede prose">Your customers buy credit by card: on a top-up from you, or on their own credit page. Your gateway sends each call’s tokens, Hardcount prices them per model, and your gateway asks Hardcount whether the customer still has credit. Each month Hardcount invoices the usage and pays the invoice from the credit. Open source, on your own servers.</p>
+      <h1>Billing for AI usage, <span class="accent">kept simple.</span></h1>
+      <p class="sub prose">Your customers buy credit first, and your gateway stops them when it runs out.</p>
+      <p class="lede prose">They pay by card: on a top-up from you, or on their own credit page. Your gateway sends each call’s tokens, Hardcount prices them per model, and before each call your gateway asks Hardcount whether the customer still has credit. Each month Hardcount invoices the usage and pays the invoice from the credit. Open source, on your own servers.</p>
       <p class="fit prose">For teams that resell model access to their own customers through an LLM gateway such as LiteLLM. Hardcount does that one job. It is not a general subscription billing system: a plan has no fixed fee, and usage is never charged to a card.</p>
       <div class="actions">
         <a class="btn btn-primary" href={QUICK_START}>Run it locally</a>
@@ -230,6 +231,7 @@ cd hardcount/deploy/compose
 <style>
   .hero { padding-top: 88px; }
   .accent { color: var(--copper); }
+  .sub { font-size: 26px; line-height: 1.3; margin: 10px 0 14px; color: var(--ink); }
   .lede { font-size: 21px; margin-top: 8px; color: var(--ink-soft); }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
   .fit { font-size: 17px; margin: 4px 0 0; color: var(--ink); }
@@ -287,6 +289,7 @@ cd hardcount/deploy/compose
   }
   @media (max-width: 640px) {
     .hero { padding-top: 48px; }
+    .sub { font-size: 22px; }
     .lede { font-size: 19px; }
   }
 </style>
