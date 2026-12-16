@@ -16,12 +16,12 @@ export type Video = { name: string; w: number; h: number; label: string };
 
 export const shots = {
   invoice: {
-    name: 'invoice', w: 1952, h: 1169, live: true,
-    alt: 'The lines of the demo invoice in the Hardcount dashboard: input, output and cache_read tokens for claude-sonnet-4.5, and input and output tokens for claude-haiku-4.5, each priced per 1M tokens and marked “Paid from prepaid credit”. Each line also reads “canceled mid-period”, because the demo ends the customer’s plan to make the invoice at once. The subtotal is $5.73, $5.73 of credit is applied, and the amount due is $0.00.',
+    name: 'invoice', w: 1952, h: 1356, live: true,
+    alt: 'The lines of the demo invoice in the Hardcount dashboard: input, output and cache_read tokens for claude-sonnet-4.5, and input and output tokens for claude-haiku-4.5, each priced per 1M tokens, marked “Paid from prepaid credit” and showing the dates it covers. Each line also reads “canceled mid-period”, because the demo ends the customer’s plan to make the invoice at once. The subtotal is $5.73, $5.73 of credit is applied, and the amount due is $0.00.',
   },
   margin: {
-    name: 'margin', w: 1286, h: 747, live: true,
-    alt: 'The Margin card for a customer sent the demo’s usage, for the current period: $5.73 usage billed, $2.76 provider cost and 51.9% margin, with claude-sonnet-4.5 at 67.1% and claude-haiku-4.5 at 20.0%.',
+    name: 'margin', w: 1286, h: 780, live: true,
+    alt: 'The Margin card for a customer sent the demo’s usage, for the last invoiced period: $5.73 usage billed, $2.76 provider cost and 51.9% margin, with claude-sonnet-4.5 at 67.1% and claude-haiku-4.5 at 20.0%.',
   },
   pricing: {
     name: 'pricing', w: 1952, h: 962, live: true,
@@ -29,7 +29,7 @@ export const shots = {
   },
   credit: {
     name: 'credit', w: 2080, h: 697, live: true,
-    alt: 'A demo customer’s credit in the Hardcount dashboard: a $44.27 balance, from a $50.00 top-up on invoice HC-000001, less $5.73 applied to invoice HC-000002, with buttons to sell, grant and deduct credit.',
+    alt: 'A demo customer’s credit in the Hardcount dashboard: a $44.27 balance, from a $50.00 top-up on invoice HC-000001, less $5.73 applied to invoice HC-000002 for the dates it covers, with buttons to sell, grant and deduct credit.',
   },
 } satisfies Record<string, Shot>;
 
