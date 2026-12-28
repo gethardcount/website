@@ -1,14 +1,14 @@
 // One place for the site's shared words and links. Page copy lives in the pages.
 export const REPO = 'https://github.com/gethardcount/hardcount';
 // Doc links pin the release, so the site describes the code people install.
-export const RELEASE = 'v0.15.0';
+export const RELEASE = 'v0.16.0';
 // The hardcount commit the docs are built from: the release tag, or a later
 // commit on main that changes only docs, so the docs still describe RELEASE
 // with fixes made since. Set it back to RELEASE with the next release bump.
 export const DOCS_REF = RELEASE;
 // The release's date, as the changelog heading gives it, and for reading.
-export const RELEASE_ISO = '2026-12-16';
-export const RELEASE_DATE = '16 Dec 2026';
+export const RELEASE_ISO = '2026-12-28';
+export const RELEASE_DATE = '28 Dec 2026';
 // The release's entry in the changelog page ("## [0.10.0] - 2026-11-23").
 export const WHATS_NEW = `/docs/project/changelog/#${RELEASE.slice(1).replaceAll('.', '')}---${RELEASE_ISO}`;
 // Screenshots and videos of the dashboard, listed in src/data/media.ts. The
@@ -51,7 +51,7 @@ export const QUICK_START = '/docs/get-started/quick-start/';
 
 // Row 7 of the approved copy: the same words on every page. The last part
 // links to the FAQ answer about real money (src/components/StatusLine.astro).
-export const STATUS_PARTS = ['Pre-1.0', 'one maintainer', 'Stripe and cards only', 'no SDKs (client libraries) yet'];
+export const STATUS_PARTS = ['Pre-1.0', 'one maintainer', 'Stripe and cards only', 'no SDKs yet'];
 export const STATUS_HONEST = { text: 'no production users yet', href: '/faq/#safe-for-real-money' };
 
 export const NAV: { label: string; href: string }[] = [
@@ -60,6 +60,5 @@ export const NAV: { label: string; href: string }[] = [
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Compare', href: '/compare/' },
   { label: 'Reliability', href: '/reliability/' },
-  { label: 'FAQ', href: '/faq/' },
   { label: 'GitHub', href: REPO },
 ];

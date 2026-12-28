@@ -16,7 +16,7 @@ const allSections = [
     label: 'Get started',
     items: [
       { src: 'docs/how-hardcount-works.md', slug: 'get-started/how-hardcount-works', label: 'How it works' },
-      { src: 'docs/quick-start.md', slug: 'get-started/quick-start', label: 'Quick start' },
+      { src: 'docs/quick-start.md', slug: 'get-started/quick-start', label: 'Quick start', keywords: ['install', 'set up', 'uninstall', 'remove Hardcount', 'stop Hardcount', 'delete'] },
       { src: 'docs/first-invoice.md', slug: 'get-started/first-invoice', label: 'Send usage, get an invoice', next: 'guides/bill-for-ai-tokens' },
     ],
   },
@@ -37,7 +37,7 @@ const allSections = [
   {
     label: 'Guides',
     items: [
-      { src: 'docs/guides/sell-prepaid-credit.md', slug: 'guides/sell-prepaid-credit', label: 'Sell prepaid credit', keywords: ['top-up', 'prepaid', 'credit'] },
+      { src: 'docs/guides/sell-prepaid-credit.md', slug: 'guides/sell-prepaid-credit', label: 'Sell prepaid credit', keywords: ['refund', 'refunds', 'top-up', 'prepaid', 'credit'] },
       { src: 'docs/guides/bill-for-ai-tokens.md', slug: 'guides/bill-for-ai-tokens', label: 'Bill for AI tokens by model' },
       { src: 'docs/stop-usage-when-credit-runs-out.md', slug: 'guides/stop-usage-when-credit-runs-out', label: 'Stop usage when credit runs out' },
       {
@@ -45,7 +45,7 @@ const allSections = [
         keywords: ['LiteLLM integration', 'LiteLLM proxy'],
       },
       { src: 'docs/guides/receive-webhooks.md', slug: 'guides/receive-webhooks', label: 'Receive webhooks', keywords: ['verify webhook', 'verify signature', 'Hardcount-Signature'] },
-      { src: 'docs/guides/connect-stripe.md', slug: 'guides/connect-stripe', label: 'Connect Stripe' },
+      { src: 'docs/guides/connect-stripe.md', slug: 'guides/connect-stripe', label: 'Connect Stripe', keywords: ['stripe', 'stripe keys'] },
       { src: 'docs/api-keys.md', slug: 'guides/api-keys', label: 'Manage API keys', keywords: ['test mode', 'live mode', 'Bearer'] },
       { src: 'docs/ops/tax-calculation.md', slug: 'guides/tax', label: 'Set up tax', title: 'Set up tax', keywords: ['tax calculation', 'Stripe Tax', 'VAT'] },
       // The reference for every AI pricing option, after the task guides.
@@ -79,11 +79,12 @@ const allSections = [
       { src: 'docs/ops/high-availability.md', slug: 'self-host/high-availability', label: 'High availability' },
       { src: 'docs/settings.md', slug: 'self-host/settings', label: 'Settings' },
       { src: 'docs/ops/postgres-requirements.md', slug: 'self-host/postgres', label: 'Postgres' },
-      { src: 'docs/ops/backup-considerations.md', slug: 'self-host/backups', label: 'Backups' },
+      { src: 'docs/ops/backup-considerations.md', slug: 'self-host/backups', label: 'Backups', keywords: ['backup', 'back up'] },
+      { src: 'docs/ops/restore.md', slug: 'self-host/restore', label: 'Restore a backup', keywords: ['restore', 'restore a backup'] },
       { src: 'docs/upgrades.md', slug: 'self-host/upgrades', label: 'Upgrades' },
       { src: 'docs/scale.md', slug: 'self-host/scale', label: 'How much it handles' },
       { src: 'docs/ops/runbook/monitoring.md', slug: 'self-host/monitoring', label: 'Monitoring' },
-      { src: 'docs/ops/email-setup.md', slug: 'self-host/email-setup', label: 'Set up email' },
+      { src: 'docs/ops/email-setup.md', slug: 'self-host/email-setup', label: 'Set up email', keywords: ['add a person', 'add a teammate', 'invite', 'team', 'reset password', 'forgot password'] },
       // An operator's spec of how card charges fail; the how-it-works page for
       // developers is concepts/payments.
       { src: 'docs/payments.md', slug: 'self-host/payment-failure-handling', label: 'Payment failure handling' },

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
 import UsageCurl from '../components/UsageCurl.astro';
+import GateAsk from '../components/GateAsk.astro';
 import TryIt from '../components/TryIt.astro';
 import { doc } from '../site';
 import { shots, showShot } from '../data/media';
@@ -14,78 +15,77 @@ const blocks = [
   {
     id: 'credit',
     title: 'Sell prepaid credit',
-    body: 'A top-up sells a customer credit, at a discount if you like: "pay $90, get $100 of usage". They pay by card on its page, or you charge their saved card or record a payment you received, and the credit is added when the payment arrives. Each later usage invoice in the same currency is paid from the credit. If you charge tax, it is charged once, on the credit purchase. You can refund the credit a customer has not used, and money returned in Stripe takes its credit back.',
+    body: 'You sell a customer credit, at a discount if you like: “pay $90, get $100 of usage”. They pay by card, and the credit is added when the payment arrives. Tax, if you charge it, is on this purchase. You can refund the credit a customer has not used.',
     shot: shots.credit,
     links: [['Sell prepaid credit', doc('guides/sell-prepaid-credit.md')], ['Credits', doc('concepts/credits.md')]],
   },
   {
     id: 'credit-page',
     title: 'Let customers buy credit themselves',
-    body: 'You give a customer the link to their credit page. It shows the credit they have left. Once you set a smallest purchase, it also has a Buy credit button: the customer pays by card, and the credit is added when the payment goes through. Your app can start the same purchase with one request.',
+    body: 'Give a customer the link to their credit page. It shows the credit they have left and, once you turn it on, a Buy credit button.',
     links: [['Let customers buy on their credit page', doc('guides/sell-prepaid-credit.md') + '#let-customers-buy-from-their-credit-page']],
   },
   {
     id: 'gate',
+    gate: true,
     title: 'Stop a customer whose credit has run out',
-    body: 'Before each call, your gateway asks Hardcount\'s gate whether to serve the customer, and refuses the call when the answer is no. It asks with a key that can only send usage, read a customer\'s credit and ask the gate. If you run LiteLLM, a plugin does this: one file next to your proxy\'s config. Hardcount itself never refuses usage, so a customer can go a little past zero: in 40 tries, a customer with few usage events was refused 1 to 7 seconds after their credit ran out, and with 1,000,000 events in the month it can take about 29 seconds. That usage is invoiced, and their next credit purchase pays it.',
+    body: 'Before each call, your gateway asks Hardcount whether to serve the customer, and refuses the call when the answer is no. If you run LiteLLM, a plugin does this: one file next to your proxy\'s config. A customer can go a little past zero: 1 to 7 seconds in our tests, up to 5 more because LiteLLM sends usage every 5 seconds, and about half a minute for one with a million usage events in the month. Their next credit purchase pays for it.',
     items: [
-      'A warning before zero: when a customer\'s credit falls below a level you set, Hardcount sends a low-credit warning to your webhook. It emails the customer nothing.',
-      'There is no automatic top-up. Your own code can sell the customer more credit when the warning arrives: a webhook handler that makes a top-up and charges their saved card. The guide has one to start from.',
+      'When a customer’s credit falls below a level you set, Hardcount warns your webhook. It emails the customer nothing.',
+      'There is no automatic top-up. Your own code can sell more credit when the warning arrives.',
     ],
     links: [['Stop usage when credit runs out', doc('stop-usage-when-credit-runs-out.md')], ['Automatic top-up with your own code', doc('guides/sell-prepaid-credit.md') + '#automatic-top-up-with-your-own-code'], ['The LiteLLM plugin', doc('integrations/litellm.md') + '#6-stop-a-customer-whose-credit-has-run-out'], ['API keys', doc('api-keys.md')]],
   },
   {
     id: 'pricing',
     title: 'Price AI usage per model and token type',
-    body: 'One meter (a counter) counts all your tokens. Each usage event carries labels, such as the model and the token type, and each combination of labels gets its own price: a rate per unit. One call loads a ready-made price list for Anthropic\'s models, OpenAI\'s or both, at the list price plus a markup you set. For other models, you set each price yourself. When usage arrives that no price bills, the dashboard\'s Home page lists it, with a button to add the price. Until you add it, that usage is recorded, not billed and not taken from the customer\'s credit, so a customer with credit left is served however much of it they send.',
+    body: 'Each model and each type of token has its own price. Load a ready-made price list for Anthropic’s models, OpenAI’s or both, at the list price plus a markup you set, or set each price yourself. Usage of a model with no price is recorded but not billed, and it does not lower the customer’s credit. The dashboard’s Home page lists it, with a button to add the price.',
     shot: shots.pricing,
-    links: [['Meters and prices', doc('concepts/meters-and-prices.md')], ['Bill for AI tokens by model', doc('guides/bill-for-ai-tokens.md')], ['Ready-made price lists', doc('ai-pricing.md') + '#ready-made-recipes']],
+    links: [['Meters and prices', doc('concepts/meters-and-prices.md')], ['Bill for AI tokens by model', doc('guides/bill-for-ai-tokens.md')], ['Ready-made price lists', doc('ai-pricing.md') + '#price-lists']],
   },
   {
     id: 'margin',
     title: 'See your margin per customer and model',
-    body: 'Hardcount records what each usage event cost you when it arrives: the cost LiteLLM reports, or the provider costs you keep in Hardcount, which a ready-made price list fills in. It shows each customer\'s usage revenue next to that cost, per model. Usage only: credits and taxes are left out.',
+    body: 'Each customer’s usage revenue next to what the AI provider charged you, per model. The cost comes from LiteLLM, or from the provider prices you keep in Hardcount.',
     shot: shots.margin,
     links: [['Margin', doc('concepts/margin.md')]],
   },
   {
     id: 'invoices',
     title: 'Invoices your customers can read',
-    body: 'Each month\'s usage invoice has one line per model and token type, and in your dashboard each line opens the usage events on its meter. It comes with a PDF and a hosted invoice page the customer opens from a secure link, and the customer\'s credit pays it. Tax is on the credit purchase, at a flat rate you set or through Stripe Tax. A refund is recorded as a credit note.',
+    body: 'Each month’s invoice has one line per model and token type, and the customer’s credit pays it. It comes with a PDF, and a page the customer opens from a secure link.',
     shot: shots.invoice,
     links: [['Invoices', doc('concepts/invoices.md')], ['Set up tax', doc('ops/tax-calculation.md')]],
   },
   {
     id: 'payments',
     title: 'Get paid by card, through Stripe',
-    body: 'Customers pay for credit by card, through your own Stripe account. Usage is never charged to a card. A declined card is not charged again on its own: you charge it again, send a payment link, record a payment or withdraw the top-up. When Stripe\'s answer is unclear, Hardcount asks Stripe what happened before anything is charged again. For money a customer sends another way, such as a bank transfer, you record the payment on a top-up.',
+    body: 'Customers pay through your own Stripe account. A declined card is not charged again on its own: you decide what to do next. When Stripe’s answer is unclear, Hardcount asks Stripe before anything is charged again. If a customer pays another way, such as a bank transfer, you record it.',
     links: [['Payments', doc('concepts/payments.md')]],
   },
   {
     id: 'plans',
     title: 'Plans and customers',
-    body: 'Each customer is on one plan, billed by its usage at the end of each calendar month. Around it:',
+    body: 'Each customer is on one plan, billed by its usage at the end of each calendar month.',
     items: [
-      'A new customer starts on the plan you name, or on your default plan.',
-      'Moving a customer to another plan, or ending theirs, bills the usage so far on a final invoice, paid from credit.',
-      'For a lower rate for one customer, give them a plan of their own, or credit. There are no coupons and no per-customer prices.',
-      'Each customer’s usage and cost for this period, as JSON from a read-only address, for your own app to show them. It never shows your provider cost.',
-      'A team: invite people by email. Every member has full access; there are no roles.',
-      'Test and live API keys, with test and live data kept apart.',
+      'For a lower rate for one customer, give them a plan of their own, or credit. There are no coupons.',
+      'Moving a customer to another plan, or ending theirs, bills the usage so far.',
+      'Your team: you add each person with one command on the server. Every member has full access; there are no roles.',
+      'Test and live data are kept apart, each with its own API keys.',
     ],
-    links: [['Subscriptions', doc('concepts/subscriptions.md')], ['API keys', doc('api-keys.md')], ['The usage figure', doc('stop-usage-when-credit-runs-out.md') + '#the-same-figure-on-the-public-cost-page']],
+    links: [['Subscriptions', doc('concepts/subscriptions.md')], ['API keys', doc('api-keys.md')]],
   },
   {
     id: 'developers',
     title: 'Built for developers',
-    body: 'A REST API, and usage events that count once even if your app sends one twice. Webhooks to your app are signed, saved in the database and retried. LiteLLM works with no SDK, data exports as CSV, and the audit log cannot be changed or deleted, even by Hardcount’s own database user.',
+    body: 'A REST API, and usage events that count once even if your app sends one twice. Signed webhooks that are sent again if your app misses one. CSV exports, and an audit log.',
     code: true,
     links: [['API reference', '/docs/api/endpoints/'], ['LiteLLM', doc('integrations/litellm.md')]],
   },
   {
     id: 'self-host',
     title: 'Run it yourself',
-    body: 'One Go program and Postgres, plus Redis for rate limits; the ready-made Docker Compose setup runs five small containers. Your billing data stays in your own database. MIT, with no paid edition and no telemetry.',
+    body: 'One Go program and Postgres. The ready-made Docker Compose setup runs four small containers. Your billing data stays in your own database. MIT, with no paid edition and no telemetry.',
     links: [['Self-host', doc('self-host.md')], ['Pricing', '/pricing/']],
   },
 ];
@@ -115,6 +115,8 @@ const blocks = [
         </div>
         {b.code
           ? <div class="media"><UsageCurl /></div>
+          : b.gate
+          ? <div class="media"><GateAsk /></div>
           : b.shot && showShot(b.shot) && <div class="media"><Shot shot={b.shot} /></div>}
       </div>
     </section>
