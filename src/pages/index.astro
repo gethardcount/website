@@ -3,20 +3,17 @@ import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
 import Video from '../components/Video.astro';
 import Code from '../components/Code.astro';
-import UsageCurl from '../components/UsageCurl.astro';
-import TryIt from '../components/TryIt.astro';
+import GateAsk from '../components/GateAsk.astro';
 import { failures } from '../data/failures';
 import { shots, videos, showVideos } from '../data/media';
 import { doc, START_HERE, CONTACT_EMAIL, QUICK_START, REPO, RELEASE } from '../site';
 
 // Why choose it over the alternatives. What it does lives on /product.
 const gets = [
-  { lead: 'No Stripe Billing fee.', rest: 'Stripe charges the card at its normal fee. Hardcount takes nothing on what you bill.', link: ['Pricing', '/pricing/'] },
-  { lead: 'Every model on one meter.', rest: 'All token usage goes to one meter (the counter for what you sell), and each model and token type gets its own price.', link: ['Price per model', '/product/#pricing'] },
-  { lead: 'One free edition.', rest: 'MIT, with no paid edition: every feature is in the same code.', link: ['Licence', '/docs/project/license/'] },
-  { lead: 'Light to run.', rest: 'One Go program and Postgres, plus Redis for rate limits, on your own servers.', link: ['Self-host', '/docs/self-host/overview/'] },
-  { lead: 'The stop at zero is included.', rest: 'Your gateway asks Hardcount before each call, and refuses a customer whose credit has run out. A LiteLLM plugin does it for you.', link: ['Stop at zero', '/product/#gate'] },
-  { lead: 'Customers top up themselves.', rest: 'Each customer’s credit page shows what they have left and, once you turn it on, sells them more by card.', link: ['The credit page', '/product/#credit-page'] },
+  { lead: 'No fee on what you bill.', rest: 'Stripe charges its card fee. There is no Stripe Billing fee, and Hardcount takes nothing.', link: ['Pricing', '/pricing/'] },
+  { lead: 'One free edition.', rest: 'Every feature is in the open-source code (MIT). There is no paid edition.', link: ['Licence', '/docs/project/license/'] },
+  { lead: 'Light to run.', rest: 'One Go program with a dashboard, and Postgres.', link: ['Self-host', '/docs/self-host/overview/'] },
+  { lead: 'Your margin, per customer.', rest: 'What each customer paid for usage, next to what the AI provider charged you.', link: ['See your margin', '/product/#margin'] },
 ];
 
 // Only true fields: what it is, that it is free, its licence and version.
@@ -54,14 +51,13 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
     <div class="wrap">
       <h1>Billing for AI usage, <span class="accent">kept simple.</span></h1>
       <p class="sub prose">Your customers buy credit first, and your gateway stops them when it runs out.</p>
-      <p class="lede prose">They pay by card: on a top-up from you, or on their own credit page. Your gateway sends each call’s tokens, Hardcount prices them per model, and before each call your gateway asks Hardcount whether the customer still has credit. Each month Hardcount invoices the usage and pays the invoice from the credit. Open source, on your own servers.</p>
-      <p class="fit prose">For teams that resell model access to their own customers through an LLM gateway such as LiteLLM. Hardcount does that one job. It is not a general subscription billing system: a plan has no fixed fee, and usage is never charged to a card.</p>
+      <p class="lede prose">For teams that resell AI model access through an LLM gateway, such as LiteLLM. Open source, on your own servers.</p>
       <div class="actions">
         <a class="btn btn-primary" href={QUICK_START}>Run it locally</a>
         <a class="btn btn-quiet" href={START_HERE}>Talk to the maintainer</a>
       </div>
       <p class="small muted prose under">
-        Free and open source (MIT). Try it before you trust it: the demo runs on your computer in test mode, where no real money moves.
+        Free (MIT). The demo runs on your computer in test mode, where no real money moves.
         Questions go to Sagar, the one maintainer, by <a href={`mailto:${CONTACT_EMAIL}`}>email</a> or in <a href={START_HERE}>GitHub Discussions</a>.
       </p>
     </div>
@@ -71,28 +67,33 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
     <div class="wrap">
       <h2>How it works</h2>
       <ol class="steps">
-        <li><strong>Your customers buy credit.</strong> A top-up is an invoice for credit. The customer pays it by card on its page, or you charge their saved card or record a payment you received. Customers can also buy credit on their own credit page, once you turn that on. The credit is added when the payment arrives. <a href={doc('guides/sell-prepaid-credit.md')}>Sell prepaid credit →</a></li>
-        <li><strong>Your gateway sends usage.</strong> One event for each AI call, with its model and tokens. A <a href={doc('integrations/litellm.md')}>LiteLLM proxy</a> sends them for you.</li>
-        <li><strong>Hardcount prices it, and your gateway asks before each call.</strong> Each model and token type has its own price. Before a call, your gateway asks Hardcount whether the customer still has credit, and refuses the call when the answer is no. With LiteLLM, a plugin does this. Hardcount itself never refuses usage, and a customer can go a little past zero: a few seconds for a small customer, about half a minute for one with a million usage events in the month. In money, that is what the customer spends in that time: half a minute at two cents a second is about $0.60, and at two dollars a second about $60. <a href={doc('stop-usage-when-credit-runs-out.md')}>Stop usage when credit runs out →</a></li>
-        <li><strong>The invoice is paid from the credit.</strong> At the end of each calendar month Hardcount makes the usage invoice and its PDF, and pays it from the credit. No card is charged for usage: what the credit does not cover is taken from the customer’s next credit purchase.</li>
+        <li><strong>Your customers buy credit by card.</strong> You send them an invoice for credit, or they buy it on their own credit page. The money goes to your own Stripe account. <a href={doc('guides/sell-prepaid-credit.md')}>Sell prepaid credit →</a></li>
+        <li><strong>Your gateway sends each call’s tokens.</strong> Hardcount prices them by model and type of token, and the credit left goes down. LiteLLM sends them for you. <a href={doc('integrations/litellm.md')}>Connect LiteLLM →</a></li>
+        <li><strong>Your gateway asks before each call.</strong> When a customer’s credit has run out, the answer is no, and your gateway refuses the call. With LiteLLM, a plugin does this.</li>
+        <li><strong>Each month, the credit pays the invoice.</strong> Hardcount makes the invoice and its PDF. Usage is never charged to a card.</li>
       </ol>
-      <UsageCurl />
-      <p class="prose">There are no SDKs yet. <a href={doc('first-invoice.md')}>Send usage, get an invoice →</a> does every request with curl, step by step.</p>
+      <GateAsk />
+      <p class="prose">A customer can go a little past zero before they are stopped: 1 to 7 seconds in our tests, and about half a minute for one with a million usage events in the month. Their next credit purchase pays for it. <a href={doc('stop-usage-when-credit-runs-out.md')}>How the stop works →</a></p>
     </div>
   </section>
 
   <section id="looks">
     <div class="wrap">
       <h2>What it looks like</h2>
-      <p class="prose muted">From the demo, in test mode: a customer who bought $50.00 of credit and used $5.73 of it. The commands to run the demo yourself are below, in <a href="#try">Run it locally</a>.</p>
+      <p class="prose muted">From the demo, in test mode: a customer bought $50.00 of credit and used $5.73 of it. <a href="#try">Run the demo yourself</a>.</p>
       {showVideos && <Video video={videos.walkthrough} />}
-      {/* Two screenshots under one switch, so the section stays short. Without
-          JavaScript the switch stays hidden and both show, one under the other. */}
+      {/* Three screenshots under one switch, so the section stays short. Without
+          JavaScript the switch stays hidden and all show, one under the other. */}
       <div class="shots" data-tabs>
         <div class="tabs" role="tablist" aria-label="Screenshots from the demo" hidden>
-          <button type="button" role="tab" id="tab-invoice" aria-controls="shot-invoice" aria-selected="true">The invoice</button>
+          <button type="button" role="tab" id="tab-credit" aria-controls="shot-credit" aria-selected="true">Their credit</button>
+          <button type="button" role="tab" id="tab-invoice" aria-controls="shot-invoice" aria-selected="false" tabindex="-1">The invoice</button>
           <button type="button" role="tab" id="tab-margin" aria-controls="shot-margin" aria-selected="false" tabindex="-1">Your margin</button>
         </div>
+        <figure id="shot-credit" role="tabpanel" aria-labelledby="tab-credit">
+          <figcaption><strong>The customer’s credit.</strong> What they bought, what their usage took, and what is left.</figcaption>
+          <Shot shot={shots.credit} />
+        </figure>
         <figure id="shot-invoice" role="tabpanel" aria-labelledby="tab-invoice">
           <figcaption><strong>The demo invoice.</strong> One line per model and token type, priced per million tokens, and paid from the customer’s credit.</figcaption>
           <Shot shot={shots.invoice} />
@@ -105,6 +106,24 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
     </div>
   </section>
 
+  <section id="try">
+    <div class="wrap">
+      <h2>Run it locally</h2>
+      <p class="prose">This starts Hardcount on your computer in test mode and runs a demo. You need git and Docker 24 or newer, with Compose. On Windows, use WSL.</p>
+      <Code label="Commands to start Hardcount and run the demo" text={`git clone --branch ${RELEASE} https://github.com/gethardcount/hardcount.git
+cd hardcount/deploy/compose
+./quickstart.sh
+./quickstart.sh demo`} />
+      <p class="prose"><code>./quickstart.sh</code> prints your dashboard address and sign-in, and saves them in <code>quickstart-credentials.json</code>. The demo then sells a test customer credit, sends usage the way LiteLLM does, and makes the invoice.</p>
+      <p class="prose">The demo ends like this, with links to open in the dashboard:</p>
+      <Code class="out" copy={false} label="The end of the demo's output" html={demoEnd} />
+      <p class="prose">Done? <code>./quickstart.sh stop</code> stops Hardcount and keeps your data. <code>./quickstart.sh destroy</code> stops it and deletes the data.</p>
+      <p class="small">
+        Each step, and where to click: <a href={doc('quick-start.md')}>Quick start →</a> · See a customer refused at zero: <a href={doc('quick-start.md') + '#part-4-optional-see-the-gate-refuse-a-customer'}>Try the gate →</a>
+      </p>
+    </div>
+  </section>
+
   <section id="fit">
     <div class="wrap">
       <h2>Is it right for you?</h2>
@@ -112,24 +131,21 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
         <div>
           <h3>A good fit if</h3>
           <ul>
-            <li>You resell AI model access to your own customers through an LLM gateway such as LiteLLM, and sell them prepaid credit that their usage draws down.</li>
-            <li>You charge by usage, priced per token by model and token type.</li>
-            <li>You want billing on your own servers, with usage and invoices in your own Postgres. Stripe still sees each card payment and the paying customer’s details. With Stripe Tax it also sees the lines it taxes: credit purchases and invoices you make by hand, never usage.</li>
-            <li>You are comfortable running a server, Postgres and Redis yourself.</li>
+            <li>You resell AI model access to your own customers, and sell them prepaid credit for it.</li>
+            <li>You charge by usage, per token, with a price for each model.</li>
+            <li>You want usage and invoices in your own Postgres. Stripe sees what it charges or taxes, and that customer’s details, never usage.</li>
+            <li>You can run a server and Postgres yourself.</li>
           </ul>
         </div>
         <div>
           <h3>Not a fit if you need</h3>
           <ul>
-            <li>A monthly or per-seat fee, or usage charged to a card after the month. A plan bills only usage, and credit pays it. Stripe Billing does subscriptions well.</li>
-            <li>Tiered or volume prices, or more than one plan for a customer. Each price is a rate per unit.</li>
-            <li>Automatic top-up, or an email to the customer when their credit runs low. The low-credit warning goes to your webhook, and your own code can sell more credit when it arrives.</li>
+            <li>A monthly or per-seat fee, or usage charged to a card after the month. Stripe Billing does subscriptions well.</li>
+            <li>Tiered or volume prices, or more than one plan for a customer.</li>
+            <li>Automatic top-up, or an email to the customer when their credit runs low. Hardcount warns your webhook, and your own code can sell more credit.</li>
             <li>A payment processor other than Stripe, or a way to pay online other than a card.</li>
-            <li>Marketplace payouts split between sellers.</li>
-            <li>Revenue recognition or accounting reports.</li>
-            <li>Quotes or multi-phase contracts for sales-led deals.</li>
-            <li>Coupons, discount codes or minimum-spend contracts.</li>
-            <li>A customer portal with usage, invoices or saved cards. The customer’s credit page shows the credit left and sells more.</li>
+            <li>A customer portal. Customers get a credit page: the credit left, and a button to buy more.</li>
+            <li>Coupons, sales contracts, payouts split between sellers, or accounting reports.</li>
           </ul>
         </div>
       </div>
@@ -165,24 +181,6 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
     </div>
   </section>
 
-  <section id="try">
-    <div class="wrap">
-      <h2>Run it locally</h2>
-      <p class="prose">This starts Hardcount on your computer in test mode and runs a demo. You need git and Docker 24 or newer, with Compose. On Windows, use WSL.</p>
-      <Code label="Commands to start Hardcount and run the demo" text={`git clone --branch ${RELEASE} https://github.com/gethardcount/hardcount.git
-cd hardcount/deploy/compose
-./quickstart.sh
-./quickstart.sh demo`} />
-      <p class="prose"><code>./quickstart.sh</code> prints your dashboard address and sign-in, and saves them in <code>quickstart-credentials.json</code>. The demo then sets prices for AI tokens, sells a test customer $50.00 of prepaid credit, sends their token usage the way LiteLLM does, shows the credit left as your gateway reads it, and issues the invoice, which the credit pays.</p>
-      <p class="prose">The demo ends like this, with links to open in the dashboard:</p>
-      <Code class="out" copy={false} label="The end of the demo's output" html={demoEnd} />
-      <p class="prose">Done? <code>./quickstart.sh stop</code> stops Hardcount and keeps your data. <code>./quickstart.sh destroy</code> stops it and deletes the data.</p>
-      <p class="small">
-        The full walkthrough, and where to click: <a href={doc('quick-start.md')}>Quick start →</a>
-      </p>
-    </div>
-  </section>
-
   <section id="more">
     <div class="wrap">
       <h2>Before you decide</h2>
@@ -190,11 +188,11 @@ cd hardcount/deploy/compose
         <li><strong>Running it for real:</strong> one VM with Docker Compose, or two or more copies behind a load balancer. <a href={doc('self-host.md')}>Self-host →</a></li>
         <li><strong>What Hardcount does not do,</strong> and which other product does. <a href="/compare/#what-hardcount-does-not-do-and-who-does">Compare →</a></li>
         <li><strong>Questions?</strong> Lock-in, safety for real money, who maintains it. <a href="/faq/">FAQ →</a></li>
+        <li><strong>Something rough, or not covered?</strong> <a href={START_HERE}>Talk to the maintainer →</a></li>
       </ul>
     </div>
   </section>
 
-  <TryIt />
 </Base>
 
 <script>
@@ -234,7 +232,6 @@ cd hardcount/deploy/compose
   .sub { font-size: 26px; line-height: 1.3; margin: 10px 0 14px; color: var(--ink); }
   .lede { font-size: 21px; margin-top: 8px; color: var(--ink-soft); }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-  .fit { font-size: 17px; margin: 4px 0 0; color: var(--ink); }
   .under { margin-top: 18px; }
   .big { font-size: 20px; }
 
@@ -291,5 +288,6 @@ cd hardcount/deploy/compose
     .hero { padding-top: 48px; }
     .sub { font-size: 22px; }
     .lede { font-size: 19px; }
+    .tabs button { font-size: 14px; padding: 8px 12px; }
   }
 </style>

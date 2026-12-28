@@ -9,12 +9,12 @@ const rules = [
   {
     title: 'A billing period is billed once.',
     body: 'Before closing a billing period, Hardcount locks the subscription and checks that the period has not been closed already. Behind that, the database refuses a second invoice for the same period (a unique index). So a crash, or two copies of Hardcount working at once, cannot bill it twice.',
-    proof: 'A billing process was killed at five different points, and left 0 duplicate and 0 lost invoices. To show the test can catch a failure, it was run again with the unique index removed: four billing processes working on the same 40 periods made 103 invoices. That run was made before the subscription lock was added; the lock is now a second guard in front of the index.',
-    link: ['Correctness under failure', '/docs/internals/benchmarks/failure-correctness/'],
+    proof: 'Four times, we stopped or froze the server that was billing 300 customers, while a second one waited. All 1,200 bills were made, none of them twice. In an earlier test, with the database’s guard taken away on purpose, four copies made 103 bills instead of 40: so the test can catch a double bill.',
+    link: ['What a crash does to your bills', '/docs/internals/benchmarks/failure-correctness/'],
   },
   {
     title: 'Fail loudly.',
-    body: 'If Hardcount cannot read something a bill needs, that bill stops with an error. It never fills in a default and bills that. After eight failed attempts, the subscription is parked: nothing retries it until you look at it and retry.',
+    body: 'If Hardcount cannot read something a bill needs, that bill stops with an error. It never fills in a default and bills that. The failure is saved with its reason, and every billing run tries again until it is fixed.',
     proof: 'How it works, and why, is in its design record.',
     link: ['Design record 119', '/docs/internals/decisions/119-billing-failure-record-keyed-to-the-due-instant/'],
   },
@@ -26,7 +26,7 @@ const rules = [
   },
   {
     title: 'One Postgres.',
-    body: 'All billing data lives in Postgres; Redis is for rate limits only. No queue broker, warehouse or workflow engine until a measurement says Postgres is not enough.',
+    body: 'Everything Hardcount stores is in Postgres. No queue broker, warehouse or workflow engine until a measurement says Postgres is not enough.',
     proof: 'On a large database server (64 GB memory) with default Postgres settings, Hardcount took 12,000 usage events a second: it passed 4 of 5 ten-minute runs in one series and 5 of 5 in another. Changing one Postgres setting removed the slow spikes: the worst p99 over 10 seconds (the time 99 of 100 requests finish within) fell from 177 ms to 52 ms. The page gives the hardware and method.',
     link: ['How much it handles', doc('scale.md')],
   },

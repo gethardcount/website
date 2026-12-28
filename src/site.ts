@@ -51,7 +51,7 @@ export const QUICK_START = '/docs/get-started/quick-start/';
 
 // Row 7 of the approved copy: the same words on every page. The last part
 // links to the FAQ answer about real money (src/components/StatusLine.astro).
-export const STATUS_PARTS = ['Pre-1.0', 'one maintainer', 'Stripe and cards only', 'no SDKs (client libraries) yet'];
+export const STATUS_PARTS = ['Pre-1.0', 'one maintainer', 'Stripe and cards only', 'no SDKs yet'];
 export const STATUS_HONEST = { text: 'no production users yet', href: '/faq/#safe-for-real-money' };
 
 export const NAV: { label: string; href: string }[] = [

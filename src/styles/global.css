@@ -159,5 +159,5 @@ section + section { border-top: 1px solid var(--rule); }
 .code .copy:hover { color: var(--copper-ink); border-color: var(--copper); }
 /* On a phone the first line starts below the Copy button, which would
    otherwise cover its visible end. */
-@media (max-width: 640px) { .code pre { padding-top: 48px; } }
+@media (max-width: 640px) { .code:has(.copy) pre { padding-top: 48px; } }
 .code .copy:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }

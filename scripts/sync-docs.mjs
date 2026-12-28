@@ -142,6 +142,9 @@ function rewrite(target, fromFile) {
   const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(fromFile), decodeURI(pathPart)));
   const hash = anchor ? `#${anchor}` : '';
   if (resolved === SPEC) return '/docs/api/endpoints/';
+  // The changelog page keeps the latest releases only, so a link to one
+  // release's entry goes to the full file, which has them all.
+  if (resolved === 'CHANGELOG.md' && /^#\d/.test(hash)) return `${REPO}/blob/${REF}/CHANGELOG.md${hash}`;
   if (urlOf.has(resolved)) return urlOf.get(resolved) + (movedToSite[resolved] ? '' : hash);
   if (IMG.test(resolved) && exists(resolved)) {
     const rel = resolved.replace(/^docs\//, '');

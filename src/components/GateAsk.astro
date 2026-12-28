@@ -1,0 +1,12 @@
+---
+// The gate's question and its "no", as docs/stop-usage-when-credit-runs-out.md
+// gives them: the same on Home and Product. The answer is cut short with an
+// ellipsis.
+import Code from './Code.astro';
+const ask = `curl -G https://billing.example.com/v1/gate -d external_customer_id=acme \\
+  -H "Authorization: Bearer $HARDCOUNT_INGEST_KEY"`;
+const no = `{"serve": false, "reason": "credit_used_up", "external_customer_id": "acme", …}`;
+---
+<p class="prose">This is the question your gateway asks, and the answer when the credit has run out:</p>
+<Code text={ask} label="The question your gateway asks" />
+<Code copy={false} text={no} label="Hardcount’s answer when the credit has run out" />

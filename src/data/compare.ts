@@ -138,7 +138,7 @@ export const rows: [string, string[]][] = [
   [
     'Services in the Compose file',
     [
-      '5: Postgres, Redis, the API, the dashboard and a front proxy.',
+      '4: Postgres, the API, the dashboard and a front proxy.',
       '2 by default, LiteLLM and Postgres. Prometheus is optional.',
       '9 by default, 11 in all.',
       '8, one of them a one-off migration step.',
@@ -149,7 +149,7 @@ export const rows: [string, string[]][] = [
   [
     'Stores',
     [
-      'Postgres and Redis.',
+      'Postgres.',
       'Postgres. Redis once you run more than one proxy.',
       'Postgres, Kafka, ClickHouse and Redis, with Temporal for jobs.',
       'Postgres and Redis.',
@@ -230,7 +230,7 @@ export const sources: { name: string; at?: string; items: string[] }[] = [
   {
     name: 'Hardcount',
     items: [
-      'Prices and price lists: [Ready-made recipes](doc:ai-pricing.md#ready-made-recipes). Tax: [Tax on prepaid credit](doc:ai-pricing.md#tax-on-prepaid-credit).',
+      'Prices and price lists: [Price lists](doc:ai-pricing.md#price-lists). Tax: [Tax on prepaid credit](doc:ai-pricing.md#tax-on-prepaid-credit).',
       'Credit and its page: [Sell prepaid credit](doc:guides/sell-prepaid-credit.md#let-customers-buy-from-their-cost-link).',
       'The gate and how live it is: [Stop usage when credit runs out](doc:stop-usage-when-credit-runs-out.md#how-far-past-zero-a-customer-can-go). Plugin: [LiteLLM integration](doc:integrations/litellm.md).',
       'Services: [`deploy/compose/docker-compose.yml`](code:deploy/compose/docker-compose.yml). Licence: [`LICENSE`](/docs/project/license/).',
