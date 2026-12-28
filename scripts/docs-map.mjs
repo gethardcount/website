@@ -51,9 +51,9 @@ const allSections = [
     items: [
       {
         src: 'docs/integrations/litellm.md', slug: 'guides/litellm', label: 'Send usage from LiteLLM', title: 'Send usage from LiteLLM',
-        keywords: ['LiteLLM integration', 'LiteLLM proxy'],
+        keywords: ['LiteLLM', 'connect LiteLLM', 'LiteLLM integration', 'LiteLLM proxy', 'LiteLLM plugin'],
       },
-      { src: 'docs/integrations/litellm-reference.md', slug: 'guides/litellm-reference', label: 'LiteLLM reference', keywords: ['HARDCOUNT_ON_ERROR', 'HARDCOUNT_TOP_UP_URL', 'token_type', 'lost calls', 'LiteLLM plugin'] },
+      { src: 'docs/integrations/litellm-reference.md', slug: 'guides/litellm-reference', label: 'LiteLLM reference', keywords: ['HARDCOUNT_ON_ERROR', 'HARDCOUNT_TOP_UP_URL', 'token_type', 'lost calls'] },
       { src: 'docs/guides/bill-for-ai-tokens.md', slug: 'guides/bill-for-ai-tokens', label: 'Bill for AI tokens by model' },
       // The reference for every AI pricing option, after the task guides.
       { src: 'docs/ai-pricing.md', slug: 'guides/ai-pricing', label: 'AI pricing reference' },
