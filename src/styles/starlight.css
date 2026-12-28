@@ -145,8 +145,8 @@ h1#_top {
 :root[data-theme='light'] :is(.sl-openapi-key-required, .sl-openapi-request-body-required) { color: var(--sl-color-red-high); }
 :root[data-theme='light'] .sl-openapi-example div.expressive-code .frame pre { background-color: var(--ec-codeBg); }
 
-/* A diagram shrinks to fit the column, down to 80% of its drawn size (text
-   about 11px); a wider one scrolls inside itself, from its left edge
+/* A diagram shrinks to fit the column, down to 75% of its drawn size (text
+   about 10.5px); a wider one scrolls inside itself, from its left edge
    (centred only when it fits). DocsContent.astro sets each one's minimum
    width once it is drawn. Colours: mermaidThemeCSS in astro.config.mjs. */
 .sl-markdown-content .mermaid { overflow-x: auto; justify-content: flex-start; justify-content: safe center; }

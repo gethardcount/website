@@ -50,12 +50,12 @@ const keywords = Astro.locals.starlightRoute.entry.data.keywords;
 
 <script>
   // A diagram, once drawn (after load, and again when the theme changes),
-  // shrinks to fit the column but no further than 80% of its drawn size, so
+  // shrinks to fit the column but no further than 75% of its drawn size, so
   // its text stays readable; past that its box scrolls (starlight.css).
   const sizeDiagrams = () => {
     for (const svg of document.querySelectorAll('.sl-markdown-content .mermaid svg')) {
       const drawn = svg.viewBox.baseVal?.width;
-      if (drawn) svg.style.minWidth = `${Math.round(drawn * 0.8)}px`;
+      if (drawn) svg.style.minWidth = `${Math.round(drawn * 0.75)}px`;
     }
   };
   // A table or diagram wider than the page scrolls inside its box. While it
