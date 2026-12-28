@@ -41,6 +41,15 @@ const mermaidThemeCSS = [
   '.edgeLabel rect { fill: var(--sl-color-bg); opacity: 1; }',
   '.cluster rect { fill: var(--sl-color-gray-6); stroke: var(--sl-color-gray-5); }',
   '.cluster-label span, .cluster span, .cluster text { color: var(--sl-color-gray-2); fill: var(--sl-color-gray-2); }',
+  // Sequence diagrams.
+  'rect.actor { fill: var(--sl-color-accent-low); stroke: var(--sl-color-accent); }',
+  'text.actor > tspan, .noteText, .noteText > tspan { fill: var(--sl-color-white); stroke: none; }',
+  '.actor-line { stroke: var(--sl-color-gray-4); }',
+  '.messageLine0, .messageLine1 { stroke: var(--sl-color-gray-3); }',
+  '.messageText, .loopText, .loopText > tspan, .labelText, .labelText > tspan { fill: var(--sl-color-gray-2); stroke: none; }',
+  '.note { fill: var(--sl-color-gray-6); stroke: var(--sl-color-gray-5); }',
+  '.labelBox { fill: var(--sl-color-gray-6); stroke: var(--sl-color-gray-4); }',
+  '.loopLine { stroke: var(--sl-color-gray-4); fill: none; }',
 ].join('\n');
 
 // Pages are separated by this marker in llms-full.txt and llms-small.txt, so
@@ -126,7 +135,9 @@ export default defineConfig({
       mermaidConfig: {
         fontFamily: 'Inter, "Inter fallback", system-ui, sans-serif',
         themeVariables: { fontSize: '14px' },
-        flowchart: { nodeSpacing: 20 },
+        // Drawn tight, so a wide diagram fits the column with readable text.
+        flowchart: { nodeSpacing: 20, rankSpacing: 28, padding: 10 },
+        sequence: { diagramMarginX: 8, actorMargin: 24 },
         themeCSS: mermaidThemeCSS,
       },
     }),

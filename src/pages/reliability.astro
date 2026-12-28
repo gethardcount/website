@@ -99,6 +99,7 @@ const checks = [
     <div class="wrap prose">
       <h2>How it is built</h2>
       <p>One Go program runs the API and the background jobs. When you run several copies, each background job runs on only one copy at a time. Postgres row-level security keeps accounts apart on most requests. Every decision, including the reversed ones, is written down.</p>
+      <p><strong>For engineers:</strong> <a href={doc('how-the-hard-parts-work.md')}>how the hard parts work</a>: the transactional outbox, leader leases, locks, reconcilers, and a card charge whose answer got lost. Each with its code and its test.</p>
       <p class="small"><a href="/docs/internals/architecture/">Architecture →</a> · <a href="/docs/internals/decisions/">Design decisions →</a> · <a href={`${REPO}`}>The code →</a></p>
     </div>
   </section>

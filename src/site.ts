@@ -5,7 +5,7 @@ export const RELEASE = 'v0.16.1';
 // The hardcount commit the docs are built from: the release tag, or a later
 // commit on main that changes only docs, so the docs still describe RELEASE
 // with fixes made since. Set it back to RELEASE with the next release bump.
-export const DOCS_REF = RELEASE;
+export const DOCS_REF = '1916f2fa1c4e399ec647de7e6d1d6d5193039bb9';
 // The release's date, as the changelog heading gives it, and for reading.
 export const RELEASE_ISO = '2026-12-28';
 export const RELEASE_DATE = '28 Dec 2026';

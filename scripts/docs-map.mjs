@@ -133,6 +133,7 @@ const allSections = [
     label: 'Internals',
     collapsed: true,
     items: [
+      { src: 'docs/how-the-hard-parts-work.md', slug: 'internals/how-the-hard-parts-work', label: 'How the hard parts work', keywords: ['transactional outbox', 'leader lease', 'leader election', 'locks', 'concurrency', 'reconciler', 'background jobs', 'idempotency', 'transactions'] },
       { src: 'docs/architecture.md', slug: 'internals/architecture', label: 'Architecture' },
       { src: 'docs/testing.md', slug: 'internals/testing', label: 'How we test' },
       { glob: 'docs/benchmarks/', base: 'internals/benchmarks', label: 'Benchmarks' },
