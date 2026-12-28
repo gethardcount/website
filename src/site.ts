@@ -60,6 +60,5 @@ export const NAV: { label: string; href: string }[] = [
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Compare', href: '/compare/' },
   { label: 'Reliability', href: '/reliability/' },
-  { label: 'FAQ', href: '/faq/' },
   { label: 'GitHub', href: REPO },
 ];
