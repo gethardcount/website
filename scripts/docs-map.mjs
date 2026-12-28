@@ -30,26 +30,42 @@ const allSections = [
       { src: 'docs/concepts/invoices.md', slug: 'concepts/invoices', label: 'Invoices' },
       { src: 'docs/concepts/credits.md', slug: 'concepts/credits', label: 'Credits' },
       { src: 'docs/concepts/payments.md', slug: 'concepts/payments', label: 'Payments', keywords: ['dunning', 'payment retries', 'failed payments'] },
+      { src: 'docs/payments.md', slug: 'self-host/payment-failure-handling', label: 'Payment failure handling' },
       { src: 'docs/concepts/margin.md', slug: 'concepts/margin', label: 'Margin' },
       { src: 'docs/glossary.md', slug: 'concepts/glossary', label: 'Glossary' },
     ],
   },
   {
-    label: 'Guides',
+    label: 'Sell credit',
     items: [
-      { src: 'docs/guides/sell-prepaid-credit.md', slug: 'guides/sell-prepaid-credit', label: 'Sell prepaid credit', keywords: ['refund', 'refunds', 'top-up', 'prepaid', 'credit'] },
-      { src: 'docs/guides/bill-for-ai-tokens.md', slug: 'guides/bill-for-ai-tokens', label: 'Bill for AI tokens by model' },
+      { src: 'docs/guides/sell-prepaid-credit.md', slug: 'guides/sell-prepaid-credit', label: 'Sell prepaid credit', keywords: ['top-up', 'prepaid', 'credit'] },
+      { src: 'docs/guides/let-customers-buy-credit.md', slug: 'guides/let-customers-buy-credit', label: 'Let customers buy credit', keywords: ['credit page', 'buy credit', 'payment page', 'receipt'] },
+      { src: 'docs/guides/automatic-top-up.md', slug: 'guides/automatic-top-up', label: 'Automatic top-up', keywords: ['auto top-up', 'auto recharge', 'low balance', 'credit.balance_low'] },
       { src: 'docs/stop-usage-when-credit-runs-out.md', slug: 'guides/stop-usage-when-credit-runs-out', label: 'Stop usage when credit runs out' },
+      { src: 'docs/guides/refund-unused-credit.md', slug: 'guides/refund-unused-credit', label: 'Refund unused credit', keywords: ['refund', 'refunds', 'revoke credit'] },
+      { src: 'docs/guides/move-customers-to-prepaid-credit.md', slug: 'guides/move-customers-to-prepaid-credit', label: 'Move customers to prepaid credit', keywords: ['migrate', 'monthly invoices', 'switch to prepaid'] },
+    ],
+  },
+  {
+    label: 'AI usage and prices',
+    items: [
       {
         src: 'docs/integrations/litellm.md', slug: 'guides/litellm', label: 'Send usage from LiteLLM', title: 'Send usage from LiteLLM',
-        keywords: ['LiteLLM integration', 'LiteLLM proxy'],
+        keywords: ['LiteLLM', 'connect LiteLLM', 'LiteLLM integration', 'LiteLLM proxy', 'LiteLLM plugin'],
       },
-      { src: 'docs/guides/receive-webhooks.md', slug: 'guides/receive-webhooks', label: 'Receive webhooks', keywords: ['verify webhook', 'verify signature', 'Hardcount-Signature'] },
-      { src: 'docs/guides/connect-stripe.md', slug: 'guides/connect-stripe', label: 'Connect Stripe', keywords: ['stripe', 'stripe keys'] },
-      { src: 'docs/api-keys.md', slug: 'guides/api-keys', label: 'Manage API keys', keywords: ['test mode', 'live mode', 'Bearer'] },
-      { src: 'docs/ops/tax-calculation.md', slug: 'guides/tax', label: 'Set up tax', title: 'Set up tax', keywords: ['tax calculation', 'Stripe Tax', 'VAT'] },
+      { src: 'docs/integrations/litellm-reference.md', slug: 'guides/litellm-reference', label: 'LiteLLM reference', keywords: ['HARDCOUNT_ON_ERROR', 'HARDCOUNT_TOP_UP_URL', 'token_type', 'lost calls'] },
+      { src: 'docs/guides/bill-for-ai-tokens.md', slug: 'guides/bill-for-ai-tokens', label: 'Bill for AI tokens by model' },
       // The reference for every AI pricing option, after the task guides.
       { src: 'docs/ai-pricing.md', slug: 'guides/ai-pricing', label: 'AI pricing reference' },
+    ],
+  },
+  {
+    label: 'Set up your account',
+    items: [
+      { src: 'docs/guides/connect-stripe.md', slug: 'guides/connect-stripe', label: 'Connect Stripe', keywords: ['stripe', 'stripe keys'] },
+      { src: 'docs/ops/tax-calculation.md', slug: 'guides/tax', label: 'Set up tax', title: 'Set up tax', keywords: ['tax calculation', 'Stripe Tax', 'VAT'] },
+      { src: 'docs/api-keys.md', slug: 'guides/api-keys', label: 'Manage API keys', keywords: ['test mode', 'live mode', 'Bearer'] },
+      { src: 'docs/guides/receive-webhooks.md', slug: 'guides/receive-webhooks', label: 'Receive webhooks', keywords: ['verify webhook', 'verify signature', 'Hardcount-Signature'] },
     ],
   },
   {
@@ -87,7 +103,6 @@ const allSections = [
       { src: 'docs/ops/email-setup.md', slug: 'self-host/email-setup', label: 'Set up email', keywords: ['add a person', 'add a teammate', 'invite', 'team', 'reset password', 'forgot password'] },
       // An operator's spec of how card charges fail; the how-it-works page for
       // developers is concepts/payments.
-      { src: 'docs/payments.md', slug: 'self-host/payment-failure-handling', label: 'Payment failure handling' },
       {
         glob: 'docs/ops/runbook/', exclude: ['docs/ops/runbook/monitoring.md'], index: 'docs/ops/runbook/index.md', base: 'self-host/runbook', label: 'Runbook',
         sortByLabel: true,

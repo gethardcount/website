@@ -1,11 +1,11 @@
 // One place for the site's shared words and links. Page copy lives in the pages.
 export const REPO = 'https://github.com/gethardcount/hardcount';
 // Doc links pin the release, so the site describes the code people install.
-export const RELEASE = 'v0.16.0';
+export const RELEASE = 'v0.16.1';
 // The hardcount commit the docs are built from: the release tag, or a later
 // commit on main that changes only docs, so the docs still describe RELEASE
 // with fixes made since. Set it back to RELEASE with the next release bump.
-export const DOCS_REF = 'ecaa56f5a62c4aa08c8ef0f793c714190200a94f';
+export const DOCS_REF = RELEASE;
 // The release's date, as the changelog heading gives it, and for reading.
 export const RELEASE_ISO = '2026-12-28';
 export const RELEASE_DATE = '28 Dec 2026';

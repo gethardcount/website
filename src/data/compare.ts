@@ -212,7 +212,7 @@ export const otherGateways = {
 };
 
 export const notDone = {
-  intro: '**Automatic top-up** is the gap most likely to matter. Flexprice, Stripe’s token billing, Autumn and Credyt all have it. Lago has it with a premium licence. With Hardcount, your own code tops up when its low-credit webhook arrives ([how](doc:guides/sell-prepaid-credit.md#automatic-top-up-with-your-own-code)).',
+  intro: '**Automatic top-up** is the gap most likely to matter. Flexprice, Stripe’s token billing, Autumn and Credyt all have it. Lago has it with a premium licence. With Hardcount, your own code tops up when its low-credit webhook arrives ([how](doc:guides/automatic-top-up.md)).',
   rows: [
     ['A recurring fee, such as a monthly plan price', 'Flexprice, Lago, OpenMeter, Stripe’s token billing'],
     ['Usage charged to a card after the period', 'Lago; OpenMeter, through its Stripe app; Stripe’s token billing'],
@@ -231,7 +231,7 @@ export const sources: { name: string; at?: string; items: string[] }[] = [
     name: 'Hardcount',
     items: [
       'Prices and price lists: [Price lists](doc:ai-pricing.md#price-lists). Tax: [Tax on prepaid credit](doc:ai-pricing.md#tax-on-prepaid-credit).',
-      'Credit and its page: [Sell prepaid credit](doc:guides/sell-prepaid-credit.md#let-customers-buy-from-their-cost-link).',
+      'Credit and its page: [Let customers buy credit](doc:guides/let-customers-buy-credit.md).',
       'The gate and how live it is: [Stop usage when credit runs out](doc:stop-usage-when-credit-runs-out.md#how-far-past-zero-a-customer-can-go). Plugin: [LiteLLM integration](doc:integrations/litellm.md).',
       'Services: [`deploy/compose/docker-compose.yml`](code:deploy/compose/docker-compose.yml). Licence: [`LICENSE`](/docs/project/license/).',
     ],
