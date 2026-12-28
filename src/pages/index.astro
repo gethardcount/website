@@ -53,7 +53,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
       <div>
       <h1>Billing for AI usage, <span class="accent">kept simple.</span></h1>
       <p class="sub prose">Your customers buy credit first, and your gateway stops them when it runs out.</p>
-      <p class="lede prose">For teams that resell AI model access through an LLM gateway, such as LiteLLM. Open source, on your own servers.</p>
+      <p class="lede prose">For teams that resell AI models to their own customers through a gateway: the service every AI call goes through, such as LiteLLM. Open source, on your own servers.</p>
       <div class="actions">
         <a class="btn btn-primary" href={QUICK_START}>Run it locally</a>
         <a class="btn btn-quiet" href={START_HERE}>Talk to the maintainer</a>
@@ -72,7 +72,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
       <h2>How it works</h2>
       <ol class="steps">
         <li><strong>Your customers buy credit by card.</strong> You send them an invoice for credit, or they buy it on their own credit page. The money goes to your own Stripe account. <a href={doc('guides/sell-prepaid-credit.md')}>Sell prepaid credit →</a></li>
-        <li><strong>Your gateway sends each call’s tokens.</strong> Hardcount prices them by model and type of token, and the credit left goes down. LiteLLM sends them for you. <a href={doc('integrations/litellm.md')}>Connect LiteLLM →</a></li>
+        <li><strong>Your gateway reports what each call used.</strong> It is counted in tokens, the unit AI providers charge by. Hardcount prices them for each model, and the credit left goes down. LiteLLM reports them for you. <a href={doc('integrations/litellm.md')}>Connect LiteLLM →</a></li>
         <li><strong>Your gateway asks before each call.</strong> When a customer’s credit has run out, the answer is no, and your gateway refuses the call. With LiteLLM, a plugin does this.</li>
         <li><strong>Each month, the credit pays the invoice.</strong> Hardcount makes the invoice and its PDF. Usage is never charged to a card.</li>
       </ol>
@@ -146,7 +146,7 @@ cd hardcount/deploy/compose
           <ul>
             <li>A monthly or per-seat fee, or usage charged to a card after the month. Stripe Billing does subscriptions well.</li>
             <li>Tiered or volume prices, or more than one plan for a customer.</li>
-            <li>Automatic top-up, or an email to the customer when their credit runs low. Hardcount warns your webhook, and your own code can sell more credit.</li>
+            <li>Automatic top-up, or an email to the customer when their credit runs low. Hardcount sends the warning to your own app (a webhook), and your code can sell more credit.</li>
             <li>A payment processor other than Stripe, or a way to pay online other than a card.</li>
             <li>A customer portal. Customers get a credit page: the credit left, and a button to buy more.</li>
             <li>Coupons, sales contracts, payouts split between sellers, or accounting reports.</li>
