@@ -116,7 +116,7 @@ export const rows: [string, string[]][] = [
   [
     'Whether the balance is live',
     [
-      'Nearly: in 40 tries, a customer with few usage events was refused 1 to 7 seconds after their credit ran out. With 1,000,000 usage events in a billing period, it can take about 29 seconds.',
+      'Nearly: in 40 tries with usage sent at once, a customer with few usage events was refused 1 to 7 seconds after their credit ran out. LiteLLM sends usage every 5 seconds, which can add up to 5 more. With 1,000,000 usage events in a billing period, it can take about 29 seconds.',
       'Yes: budget checks read a live counter in Redis, and set aside a request’s estimated cost before sending it. The database copy is written every 60 seconds in the production setup it recommends.',
       'Yes, with the real-time balance, which their pricing page puts outside Open Source.',
       'Typically under a second after an event is counted, with a premium licence. Without one, the balance changes when an invoice is finalized.',

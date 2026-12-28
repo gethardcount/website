@@ -29,7 +29,7 @@ const blocks = [
     id: 'gate',
     gate: true,
     title: 'Stop a customer whose credit has run out',
-    body: 'Before each call, your gateway asks Hardcount whether to serve the customer, and refuses the call when the answer is no. If you run LiteLLM, a plugin does this: one file next to your proxy\'s config. A customer can go a little past zero: 1 to 7 seconds in our tests, and about half a minute for one with a million usage events in the month. Their next credit purchase pays for it.',
+    body: 'Before each call, your gateway asks Hardcount whether to serve the customer, and refuses the call when the answer is no. If you run LiteLLM, a plugin does this: one file next to your proxy\'s config. A customer can go a little past zero: 1 to 7 seconds in our tests, up to 5 more because LiteLLM sends usage every 5 seconds, and about half a minute for one with a million usage events in the month. Their next credit purchase pays for it.',
     items: [
       'When a customer’s credit falls below a level you set, Hardcount warns your webhook. It emails the customer nothing.',
       'There is no automatic top-up. Your own code can sell more credit when the warning arrives.',

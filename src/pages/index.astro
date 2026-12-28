@@ -77,7 +77,7 @@ const demoEnd = `━━━ Done: every step above ran and was checked ━━━
         <li><strong>Each month, the credit pays the invoice.</strong> Hardcount makes the invoice and its PDF. Usage is never charged to a card.</li>
       </ol>
       <GateAsk />
-      <p class="prose">A customer can go a little past zero before they are stopped: 1 to 7 seconds in our tests, and about half a minute for one with a million usage events in the month. Their next credit purchase pays for it. <a href={doc('stop-usage-when-credit-runs-out.md')}>How the stop works →</a></p>
+      <p class="prose">A customer can go a little past zero before they are stopped: 1 to 7 seconds in our tests, up to 5 more because LiteLLM sends usage every 5 seconds, and about half a minute for one with a million usage events in the month. Their next credit purchase pays for it. <a href={doc('stop-usage-when-credit-runs-out.md')}>How the stop works →</a></p>
     </div>
   </section>
 
